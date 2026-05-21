@@ -16,9 +16,16 @@ from http import HTTPStatus
 import http.server
 from pathlib import Path
 import socketserver
+from urllib.parse import unquote, urlparse
 
 
 DEFAULT_FILENAMES = ("confession.html", "index.html")
+AUDIO_MIME_TYPES = {
+    ".mp3": "audio/mpeg",
+    ".m4a": "audio/mp4",
+    ".ogg": "audio/ogg",
+    ".wav": "audio/wav",
+}
 
 
 class ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
@@ -58,11 +65,17 @@ def resolve_page(file_arg: str) -> Path:
 def make_handler(page: Path) -> type[http.server.BaseHTTPRequestHandler]:
     page_bytes = page.read_bytes()
     page_name = page.name
+    root = page.parent
 
     class SinglePageHandler(http.server.BaseHTTPRequestHandler):
         def do_GET(self) -> None:
             if self.path.split("?", 1)[0] in {"", "/", f"/{page_name}"}:
                 self.send_page()
+                return
+
+            audio_path = self.resolve_audio_path()
+            if audio_path:
+                self.send_audio(audio_path)
                 return
 
             if self.path == "/favicon.ico":
@@ -76,6 +89,12 @@ def make_handler(page: Path) -> type[http.server.BaseHTTPRequestHandler]:
             if self.path.split("?", 1)[0] in {"", "/", f"/{page_name}"}:
                 self.send_page(send_body=False)
                 return
+
+            audio_path = self.resolve_audio_path()
+            if audio_path:
+                self.send_audio(audio_path, send_body=False)
+                return
+
             self.send_error(HTTPStatus.NOT_FOUND, "Not found")
 
         def send_page(self, send_body: bool = True) -> None:
@@ -86,6 +105,31 @@ def make_handler(page: Path) -> type[http.server.BaseHTTPRequestHandler]:
             self.end_headers()
             if send_body:
                 self.wfile.write(page_bytes)
+
+        def resolve_audio_path(self) -> Path | None:
+            request_path = unquote(urlparse(self.path).path).lstrip("/")
+            if not request_path.startswith("music/"):
+                return None
+
+            candidate = (root / request_path).resolve()
+            try:
+                candidate.relative_to(root)
+            except ValueError:
+                return None
+
+            if candidate.suffix.lower() not in AUDIO_MIME_TYPES or not candidate.is_file():
+                return None
+            return candidate
+
+        def send_audio(self, audio_path: Path, send_body: bool = True) -> None:
+            audio_bytes = audio_path.read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", AUDIO_MIME_TYPES[audio_path.suffix.lower()])
+            self.send_header("Content-Length", str(len(audio_bytes)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            if send_body:
+                self.wfile.write(audio_bytes)
 
     return SinglePageHandler
 

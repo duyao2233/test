@@ -32,42 +32,10 @@
         linear-gradient(135deg, var(--bg-start), var(--bg-end));
     }
 
-    .love-background {
-      position: fixed;
-      inset: -10vh -8vw;
-      z-index: 0;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(150px, 1fr));
-      gap: clamp(18px, 4vw, 44px);
-      overflow: hidden;
-      pointer-events: none;
-      transform: rotate(-16deg);
-    }
-
-    .love-background span {
-      color: rgba(217, 54, 102, 0.18);
-      font-size: clamp(28px, 5vw, 64px);
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      line-height: 1;
-      text-shadow: 0 8px 24px rgba(255, 255, 255, 0.42);
-      white-space: nowrap;
-      animation: background-love-drift 8s ease-in-out infinite;
-    }
-
-    .love-background span:nth-child(2n) {
-      color: rgba(255, 79, 129, 0.14);
-      animation-delay: -2s;
-    }
-
-    .love-background span:nth-child(3n) {
-      animation-delay: -4s;
-    }
-
     .sky {
       position: fixed;
       inset: 0;
-      z-index: 1;
+      z-index: 0;
       overflow: hidden;
       pointer-events: none;
     }
@@ -347,6 +315,20 @@
       animation: float-up linear forwards;
     }
 
+    .cursor-heart {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 30;
+      color: #ff4f81;
+      font-size: 18px;
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 8px 18px rgba(217, 54, 102, 0.24);
+      transform: translate(-50%, -50%);
+      animation: cursor-heart-float 1.25s ease-out forwards;
+    }
+
     .result {
       min-height: 32px;
       margin-top: 20px;
@@ -501,6 +483,18 @@
       line-height: 1.7;
     }
 
+    .final-signature {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 12px 28px rgba(217, 54, 102, 0.14);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
     @media (max-width: 640px) {
       body {
         overflow: auto;
@@ -537,6 +531,20 @@
       to {
         opacity: 0;
         transform: translateY(-110vh) scale(1.25) rotate(28deg);
+      }
+    }
+
+    @keyframes cursor-heart-float {
+      from {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.72) rotate(-8deg);
+      }
+      to {
+        opacity: 0;
+        transform:
+          translate(calc(-50% + var(--trail-x)), calc(-50% + var(--trail-y)))
+          scale(1.55)
+          rotate(18deg);
       }
     }
 
@@ -588,17 +596,6 @@
       }
     }
 
-    @keyframes background-love-drift {
-      0%, 100% {
-        opacity: 0.46;
-        transform: translate3d(-10px, 0, 0);
-      }
-      50% {
-        opacity: 0.78;
-        transform: translate3d(18px, -12px, 0);
-      }
-    }
-
     @keyframes float-no {
       0%, 100% {
         transform: translateY(0) rotate(-3deg);
@@ -640,50 +637,11 @@
   </style>
 </head>
 <body>
-  <div class="love-background" aria-hidden="true">
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-    <span>慢慢喜欢你</span>
-  </div>
+  <audio id="bgMusic" preload="auto" loop playsinline>
+    <source src="/music/manman-xihuan-ni.mp3" type="audio/mpeg">
+    <source src="/music/慢慢喜欢你.mp3" type="audio/mpeg">
+    <source src="/music/慢慢喜欢你-莫文蔚.mp3" type="audio/mpeg">
+  </audio>
 
   <div class="sky" aria-hidden="true">
     <div class="moon"></div>
@@ -756,6 +714,7 @@
     <div class="final-dialog" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
       <h2 id="finalTitle">爱你，小薛</h2>
       <p>把这句话放大一点，再认真一点，送到你面前。</p>
+      <p class="final-signature">你会永远爱我嘛，无论我是否变成双马尾</p>
     </div>
   </div>
 
@@ -847,6 +806,7 @@
     const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
     const result = document.getElementById("result");
+    const bgMusic = document.getElementById("bgMusic");
     const afterYes = document.getElementById("afterYes");
     const letter = document.getElementById("letter");
     const dateCard = document.getElementById("dateCard");
@@ -857,6 +817,8 @@
     let loveLineIndex = 0;
     let noFloatTimer = null;
     let lastNoEscapeAt = 0;
+    let lastCursorHeartAt = 0;
+    let musicStarted = false;
     let finalReady = false;
     let finalShown = false;
 
@@ -903,6 +865,9 @@
     noBtn.addEventListener("click", blockNoButton);
     noBtn.addEventListener("focus", evadeNoButton);
     document.addEventListener("pointermove", chaseNoButton);
+    document.addEventListener("pointermove", createCursorHeartTrail);
+    document.addEventListener("pointerdown", unlockBackgroundMusic, { once: true });
+    document.addEventListener("keydown", unlockBackgroundMusic, { once: true });
 
     yesBtn.addEventListener("click", () => {
       result.textContent = "我会永远爱你每一天。";
@@ -911,7 +876,7 @@
       yesBtn.style.cursor = "default";
       afterYes.classList.add("show");
       dateCard.textContent = `爱你的每一天：${new Date().toLocaleDateString("zh-CN")}`;
-      startSoftMusic();
+      startBackgroundMusic();
       typeLetter();
       burstHearts(80);
       startPetalRain();
@@ -926,6 +891,50 @@
       finalMask.classList.add("show");
       burstHearts(60);
     });
+
+    function startBackgroundMusic() {
+      if (!bgMusic || musicStarted) {
+        return;
+      }
+
+      bgMusic.volume = 0.72;
+      const playPromise = bgMusic.play();
+      if (!playPromise || typeof playPromise.then !== "function") {
+        musicStarted = true;
+        return;
+      }
+
+      playPromise
+        .then(() => {
+          musicStarted = true;
+        })
+        .catch(() => {
+          musicStarted = false;
+        });
+    }
+
+    function unlockBackgroundMusic() {
+      startBackgroundMusic();
+    }
+
+    function createCursorHeartTrail(event) {
+      const now = Date.now();
+      if (now - lastCursorHeartAt < 42) {
+        return;
+      }
+      lastCursorHeartAt = now;
+
+      const heart = document.createElement("div");
+      heart.className = "cursor-heart";
+      heart.textContent = ["♥", "❤", "💕", "💗", "💖"][Math.floor(Math.random() * 5)];
+      heart.style.left = `${event.clientX}px`;
+      heart.style.top = `${event.clientY}px`;
+      heart.style.fontSize = `${14 + Math.random() * 18}px`;
+      heart.style.setProperty("--trail-x", `${Math.random() * 54 - 27}px`);
+      heart.style.setProperty("--trail-y", `${-34 - Math.random() * 42}px`);
+      document.body.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove());
+    }
 
     function blockNoButton(event) {
       event.preventDefault();
@@ -1129,6 +1138,7 @@
     initStars();
     renderModal();
     startNoButtonFloating();
+    startBackgroundMusic();
     setInterval(createHeart, 900);
   </script>
 </body>
