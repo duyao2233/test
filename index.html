@@ -161,10 +161,21 @@
       color: var(--primary-dark);
       background: white;
       box-shadow: 0 10px 22px rgba(96, 22, 47, 0.14);
+      z-index: 4;
+      transition:
+        left 0.55s ease,
+        top 0.55s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease;
+      will-change: left, top, transform;
+    }
+
+    .no.floating {
+      animation: float-no 1.8s ease-in-out infinite;
     }
 
     .no.evading {
-      animation: shy-spin 0.72s ease-in-out infinite;
+      box-shadow: 0 14px 30px rgba(255, 79, 129, 0.24);
     }
 
     .modal-mask {
@@ -545,6 +556,15 @@
       }
     }
 
+    @keyframes float-no {
+      0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(4deg);
+      }
+    }
+
     @keyframes gather-heart {
       0% {
         opacity: 0;
@@ -747,7 +767,8 @@
     let index = 0;
     let journeyIndex = 0;
     let loveLineIndex = 0;
-    let noAttempts = 0;
+    let noFloatTimer = null;
+    let lastNoEscapeAt = 0;
     let finalReady = false;
     let finalShown = false;
 
@@ -793,10 +814,10 @@
     noBtn.addEventListener("pointerdown", blockNoButton);
     noBtn.addEventListener("click", blockNoButton);
     noBtn.addEventListener("focus", evadeNoButton);
+    document.addEventListener("pointermove", chaseNoButton);
 
     yesBtn.addEventListener("click", () => {
       result.textContent = "我会永远爱你每一天。";
-      noBtn.style.display = "none";
       yesBtn.textContent = "已经答应啦";
       yesBtn.disabled = true;
       yesBtn.style.cursor = "default";
@@ -824,13 +845,42 @@
       evadeNoButton();
     }
 
+    function chaseNoButton(event) {
+      if (modalMask.style.display !== "none" || journeyMask.classList.contains("show")) {
+        return;
+      }
+
+      const now = Date.now();
+      if (now - lastNoEscapeAt < 420) {
+        return;
+      }
+
+      const rect = noBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const distance = Math.hypot(event.clientX - centerX, event.clientY - centerY);
+      if (distance < 150) {
+        evadeNoButton();
+      }
+    }
+
     function evadeNoButton() {
-      noAttempts += 1;
+      lastNoEscapeAt = Date.now();
       noBtn.textContent = "再认真想想";
       result.textContent = loveLines[loveLineIndex % loveLines.length];
-      loveLineIndex += 1;
+      loveLineIndex = (loveLineIndex + 1) % loveLines.length;
       noBtn.classList.add("evading");
       moveNoButton();
+    }
+
+    function startNoButtonFloating() {
+      if (noFloatTimer) {
+        return;
+      }
+
+      noBtn.classList.add("floating");
+      moveNoButton();
+      noFloatTimer = setInterval(moveNoButton, 1800);
     }
 
     function moveNoButton() {
@@ -990,6 +1040,7 @@
 
     initStars();
     renderModal();
+    startNoButtonFloating();
     setInterval(createHeart, 900);
   </script>
 </body>
