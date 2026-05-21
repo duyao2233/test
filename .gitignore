@@ -1,2 +1,5 @@
 music/*.wav
+music/_temp.*
+music/NeteaseMusicClient/
+music/QQMusicClient/
 __pycache__/
