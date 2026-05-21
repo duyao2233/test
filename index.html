@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>有句话想对你说</title>
+  <style>
+    :root {
+      --bg-start: #ffdde1;
+      --bg-end: #ee9ca7;
+      --card: rgba(255, 255, 255, 0.86);
+      --text: #4a2430;
+      --primary: #ff4f81;
+      --primary-dark: #d93666;
+      --shadow: rgba(96, 22, 47, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8), transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.42), transparent 24%),
+        linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .moon {
+      position: absolute;
+      right: clamp(28px, 9vw, 120px);
+      top: clamp(26px, 8vh, 88px);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 32%, #fff, #fff4bf 58%, #ffd7df 78%);
+      box-shadow: 0 0 34px rgba(255, 245, 186, 0.9), 0 0 88px rgba(255, 120, 160, 0.34);
+      opacity: 0.86;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.95);
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 120px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      transform: rotate(-22deg);
+      animation: shooting 6.8s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .shooting-star.one {
+      left: 16%;
+      top: 18%;
+    }
+
+    .shooting-star.two {
+      left: 54%;
+      top: 28%;
+      animation-delay: 2.8s;
+    }
+
+    .petal {
+      position: fixed;
+      z-index: 2;
+      pointer-events: none;
+      animation: petal-fall linear forwards;
+    }
+
+    .page {
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(680px, 92vw);
+      padding: 48px 36px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: 0 24px 80px var(--shadow);
+      backdrop-filter: blur(14px);
+      position: relative;
+      z-index: 3;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 7vw, 64px);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      margin: 0 auto 30px;
+      max-width: 520px;
+      font-size: clamp(16px, 3vw, 20px);
+      line-height: 1.8;
+    }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      min-height: 64px;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .yes {
+      padding: 16px 34px;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), #ff7aa8);
+      box-shadow: 0 12px 28px rgba(255, 79, 129, 0.38);
+    }
+
+    .yes:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 18px 34px rgba(255, 79, 129, 0.45);
+    }
+
+    .no {
+      position: relative;
+      padding: 16px 26px;
+      color: var(--primary-dark);
+      background: white;
+      box-shadow: 0 10px 22px rgba(96, 22, 47, 0.14);
+    }
+
+    .no.evading {
+      animation: shy-spin 0.72s ease-in-out infinite;
+    }
+
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: rgba(68, 25, 45, 0.34);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal {
+      width: min(460px, 92vw);
+      padding: 30px;
+      text-align: center;
+      border-radius: 24px;
+      background: white;
+      box-shadow: 0 24px 80px rgba(48, 9, 27, 0.28);
+      animation: pop 0.36s ease;
+    }
+
+    .modal h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+    }
+
+    .modal p {
+      margin: 0 0 24px;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ffd0dc;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--primary);
+    }
+
+    .modal button {
+      padding: 13px 28px;
+      color: white;
+      background: var(--primary);
+    }
+
+    .journey-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 9;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(255, 226, 234, 0.48);
+      backdrop-filter: blur(12px);
+    }
+
+    .journey-mask.show {
+      display: grid;
+    }
+
+    .journey-card {
+      width: min(620px, 92vw);
+      padding: 38px 34px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 20% 16%, rgba(255, 207, 220, 0.72), transparent 34%),
+        rgba(255, 255, 255, 0.9);
+      box-shadow: 0 26px 84px rgba(96, 22, 47, 0.22);
+      animation: pop 0.42s ease;
+    }
+
+    .journey-badge {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: rgba(255, 215, 226, 0.9);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .journey-card h2 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 6vw, 46px);
+    }
+
+    .journey-card p {
+      min-height: 86px;
+      margin: 0 auto 24px;
+      max-width: 500px;
+      font-size: clamp(17px, 3vw, 20px);
+      line-height: 1.9;
+    }
+
+    .journey-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .journey-actions button {
+      padding: 14px 30px;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), #ff8aaa);
+      box-shadow: 0 12px 26px rgba(255, 79, 129, 0.28);
+    }
+
+    .journey-count {
+      color: rgba(74, 36, 48, 0.58);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .heart {
+      position: fixed;
+      z-index: 1;
+      pointer-events: none;
+      animation: float-up linear forwards;
+    }
+
+    .result {
+      min-height: 32px;
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .after-yes {
+      display: none;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px dashed rgba(217, 54, 102, 0.28);
+      animation: pop 0.45s ease;
+    }
+
+    .after-yes.show {
+      display: block;
+    }
+
+    .letter {
+      margin: 0 auto 22px;
+      max-width: 540px;
+      min-height: 108px;
+      padding: 20px;
+      text-align: left;
+      border-radius: 20px;
+      background: rgba(255, 246, 249, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(255, 79, 129, 0.12);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .promise-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .promise {
+      padding: 16px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 24px rgba(96, 22, 47, 0.09);
+    }
+
+    .promise strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+      font-size: 18px;
+    }
+
+    .date-card {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 14px 22px;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(135deg, #ff4f81, #ff9ab8);
+      box-shadow: 0 14px 28px rgba(255, 79, 129, 0.28);
+      font-weight: 700;
+    }
+
+    .wish-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 18px auto 8px;
+      max-width: 540px;
+    }
+
+    .wish {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.66);
+      box-shadow: 0 8px 20px rgba(96, 22, 47, 0.08);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .love-pop {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 8;
+      max-width: 150px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 18px;
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px rgba(96, 22, 47, 0.18);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      pointer-events: none;
+      transform:
+        translate(-50%, -50%)
+        translate(var(--start-x), var(--start-y))
+        scale(0.72);
+      animation: gather-heart 4.2s ease-in-out forwards;
+      animation-delay: var(--delay);
+    }
+
+    .music-tip {
+      margin-top: 14px;
+      color: rgba(74, 36, 48, 0.72);
+      font-size: 14px;
+    }
+
+    .final-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(255, 214, 224, 0.44);
+      backdrop-filter: blur(8px);
+    }
+
+    .final-mask.show {
+      display: grid;
+    }
+
+    .final-dialog {
+      width: min(620px, 92vw);
+      padding: 52px 36px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(255, 208, 220, 0.88), transparent 30%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 238, 244, 0.94));
+      box-shadow: 0 30px 90px rgba(96, 22, 47, 0.28);
+      animation: pop 0.55s ease;
+    }
+
+    .final-dialog h2 {
+      margin: 0;
+      color: var(--primary-dark);
+      font-size: clamp(42px, 8vw, 72px);
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+    }
+
+    .final-dialog p {
+      margin: 18px 0 0;
+      font-size: 20px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        overflow: auto;
+      }
+
+      .promise-list {
+        grid-template-columns: 1fr;
+      }
+
+      .wish-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes float-up {
+      from {
+        opacity: 0;
+        transform: translateY(0) scale(0.6) rotate(0deg);
+      }
+      12% {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-110vh) scale(1.25) rotate(28deg);
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.28;
+        transform: scale(0.82);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    @keyframes shooting {
+      0%, 58% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-22deg);
+      }
+      64% {
+        opacity: 1;
+      }
+      78%, 100% {
+        opacity: 0;
+        transform: translate(34vw, 18vh) rotate(-22deg);
+      }
+    }
+
+    @keyframes petal-fall {
+      from {
+        opacity: 0;
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+      }
+      12% {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+        transform: translate3d(var(--drift), 108vh, 0) rotate(260deg);
+      }
+    }
+
+    @keyframes shy-spin {
+      0%, 100% {
+        transform: rotate(-4deg) scale(1);
+      }
+      50% {
+        transform: rotate(5deg) scale(1.04);
+      }
+    }
+
+    @keyframes gather-heart {
+      0% {
+        opacity: 0;
+        transform:
+          translate(-50%, -50%)
+          translate(var(--start-x), var(--start-y))
+          scale(0.72)
+          rotate(-8deg);
+      }
+      18% {
+        opacity: 1;
+      }
+      62% {
+        opacity: 1;
+        transform:
+          translate(-50%, -50%)
+          translate(var(--mid-x), var(--mid-y))
+          scale(1)
+          rotate(4deg);
+      }
+      100% {
+        opacity: 0.95;
+        transform:
+          translate(-50%, -50%)
+          translate(var(--heart-x), var(--heart-y))
+          scale(0.86)
+          rotate(0deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="shooting-star one"></div>
+    <div class="shooting-star two"></div>
+  </div>
+
+  <main class="page">
+    <section class="card" aria-label="告白卡片">
+      <h1>我喜欢你</h1>
+      <p class="subtitle">
+        不是一时兴起，也不是随口一说。是看到好看的云会想起你，遇到开心的事会想告诉你。
+        所以今天，我想认真问你一句。
+      </p>
+      <div class="buttons">
+        <button class="yes" id="yesBtn">愿意和我在一起</button>
+        <button class="no" id="noBtn">我再想想</button>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+      <div class="after-yes" id="afterYes">
+        <p class="letter" id="letter"></p>
+        <div class="promise-list" aria-label="小约定">
+          <div class="promise">
+            <strong>第一件事</strong>
+            陪你吃一顿你想吃很久的饭。
+          </div>
+          <div class="promise">
+            <strong>第二件事</strong>
+            认真听你说每一个今天。
+          </div>
+          <div class="promise">
+            <strong>第三件事</strong>
+            把普通日子也过成值得记住的日子。
+          </div>
+        </div>
+        <div class="date-card" id="dateCard"></div>
+        <div class="wish-list" aria-label="心愿清单">
+          <div class="wish">一起看一次日落</div>
+          <div class="wish">一起走一段很长的路</div>
+          <div class="wish">把喜欢说很多很多遍</div>
+          <div class="wish">把每一天都认真过好</div>
+        </div>
+        <div class="music-tip">温柔的音乐已经响起，小小的心意也在慢慢靠近。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-mask" id="modalMask">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">等等，先别关</h2>
+      <p id="modalText">这个网页有一点点重要。</p>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <button id="nextBtn">继续</button>
+    </div>
+  </div>
+
+  <div class="journey-mask" id="journeyMask">
+    <div class="journey-card" role="dialog" aria-modal="true" aria-labelledby="journeyTitle">
+      <span class="journey-badge" id="journeyBadge">第 1 页</span>
+      <h2 id="journeyTitle">先慢一点</h2>
+      <p id="journeyText">真正想说的话，应该慢慢讲给你听。</p>
+      <div class="journey-actions">
+        <button id="journeyBtn">继续听我说</button>
+        <span class="journey-count" id="journeyCount">1 / 6</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-mask" id="finalMask">
+    <div class="final-dialog" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+      <h2 id="finalTitle">爱你，小薛</h2>
+      <p>把这句话放大一点，再认真一点，送到你面前。</p>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      ["等等，先别关", "这个网页有一点点重要，我想把它送给你。"],
+      ["先给你一朵云", "因为每次看到温柔的天气，我都会突然想起你。"],
+      ["再给你一颗星星", "它不一定最亮，但我希望它能替我陪你走过很多夜晚。"],
+      ["我想了很久", "有些话当面说会紧张，所以先认真写在这里。"],
+      ["喜欢这件事", "不是一秒钟的冲动，是很多个瞬间悄悄加起来的答案。"],
+      ["比如见到你的时候", "世界会自动变慢一点，连普通的一天都变得值得期待。"],
+      ["如果你看到这里", "说明我已经鼓起勇气，把心意递到你面前了。"],
+      ["最后一句", "我喜欢你，可以给我一个机会，和你一起把以后慢慢写长吗？"]
+    ];
+
+    const journeySteps = [
+      ["第一站：把时间放慢", "如果今天是一封信，我想先把风、云、星星和心跳都装进去，再慢慢递给你。"],
+      ["第二站：遇见你的瞬间", "有些人出现以后，普通的日子会突然有了光。你对我来说，就是这样的存在。"],
+      ["第三站：偷偷存下的小事", "你说过的话、笑起来的样子、偶尔认真又可爱的表情，我其实都悄悄记得。"],
+      ["第四站：想和你一起", "想和你看日落，想陪你吃好吃的，想在很多很多平凡的下午，牵着你慢慢走。"],
+      ["第五站：我的认真", "我不是只想制造一个好看的网页，我是真的想让你知道：你很重要，我很珍惜。"],
+      ["第六站：现在轮到你啦", "前面的浪漫都铺好了，接下来我把最重要的问题，认真交给你。"]
+    ];
+
+    const loveLines = [
+      "你一靠近，连风都变甜了。",
+      "认真考虑之前，先收下我一点点喜欢。",
+      "今天的心跳，是专门为你加速的。",
+      "你是我藏不住的温柔。",
+      "想把所有好天气都分给你。",
+      "遇见你以后，普通日子也会发光。",
+      "我喜欢你这件事，越想越确定。",
+      "你笑一下，我的世界就亮一下。",
+      "如果喜欢有声音，那一定在叫你的名字。",
+      "我想陪你把以后慢慢过长。",
+      "星星很多，但我只看向你。",
+      "我把偏爱都留给你。",
+      "每一次靠近你，都是心动在赶路。",
+      "你是我想认真珍惜的人。",
+      "喜欢你，不止今天，也不止此刻。",
+      "想和你一起看很多次日落。",
+      "想把晚安说给你听很多年。",
+      "我的温柔有了具体的名字。",
+      "你出现的时候，时间会自动变慢。",
+      "我想成为你开心时第一个想分享的人。",
+      "你是心里最柔软的那一处。",
+      "我想把未来的浪漫都写给你。",
+      "你在的时候，连沉默都很可爱。",
+      "喜欢你，是我最勇敢的小秘密。",
+      "我想牵着你走过每个晴天和雨天。",
+      "你的名字，是我见过最短的情诗。",
+      "我喜欢你，认真又笨拙。",
+      "想把每一个明天都过成有你的样子。",
+      "你是我眼里最温柔的风景。",
+      "我想把好运气都攒起来给你。",
+      "只要想到你，嘴角就会先替我告白。",
+      "你是我想反复确认的心动答案。",
+      "想陪你吃饭、散步、看云、看海。",
+      "你不用很完美，我就是很喜欢。",
+      "我想和你一起收藏平凡的小幸福。",
+      "你是我心里偷偷亮起的小灯。",
+      "喜欢你，是每天都会更新的心事。",
+      "你一出现，浪漫就有了落点。",
+      "我想把拥抱留给你，把偏心也留给你。",
+      "如果可以，我想一直站在你身边。",
+      "你值得被认真喜欢，也值得被温柔对待。",
+      "我想把这份喜欢慢慢证明给你看。",
+      "你的每一次回应，我都会偷偷开心很久。",
+      "你是我想用很久去爱的人。",
+      "想和你把小日子过成小诗。",
+      "我的答案一直都是你。",
+      "遇见你，是今天也是以后最好的事。",
+      "我想认真喜欢你，也认真陪着你。",
+      "你别急着点，我还想多说一句喜欢你。",
+      "最后还是这句：我真的好喜欢你。"
+    ];
+
+    const modalMask = document.getElementById("modalMask");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const progress = document.getElementById("progress");
+    const nextBtn = document.getElementById("nextBtn");
+    const journeyMask = document.getElementById("journeyMask");
+    const journeyBadge = document.getElementById("journeyBadge");
+    const journeyTitle = document.getElementById("journeyTitle");
+    const journeyText = document.getElementById("journeyText");
+    const journeyBtn = document.getElementById("journeyBtn");
+    const journeyCount = document.getElementById("journeyCount");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+    const afterYes = document.getElementById("afterYes");
+    const letter = document.getElementById("letter");
+    const dateCard = document.getElementById("dateCard");
+    const finalMask = document.getElementById("finalMask");
+
+    let index = 0;
+    let journeyIndex = 0;
+    let loveLineIndex = 0;
+    let noAttempts = 0;
+    let finalReady = false;
+    let finalShown = false;
+
+    function renderModal() {
+      modalTitle.textContent = messages[index][0];
+      modalText.textContent = messages[index][1];
+      nextBtn.textContent = index === messages.length - 1 ? "去回答" : "继续";
+      progress.innerHTML = messages
+        .map((_, currentIndex) => `<span class="dot ${currentIndex === index ? "active" : ""}"></span>`)
+        .join("");
+    }
+
+    function renderJourney() {
+      journeyBadge.textContent = `第 ${journeyIndex + 1} 页`;
+      journeyTitle.textContent = journeySteps[journeyIndex][0];
+      journeyText.textContent = journeySteps[journeyIndex][1];
+      journeyCount.textContent = `${journeyIndex + 1} / ${journeySteps.length}`;
+      journeyBtn.textContent = journeyIndex === journeySteps.length - 1 ? "去回答" : "继续听我说";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      index += 1;
+      if (index >= messages.length) {
+        modalMask.style.display = "none";
+        journeyMask.classList.add("show");
+        renderJourney();
+        return;
+      }
+      renderModal();
+    });
+
+    journeyBtn.addEventListener("click", () => {
+      journeyIndex += 1;
+      if (journeyIndex >= journeySteps.length) {
+        journeyMask.classList.remove("show");
+        result.textContent = "我把想说的话都放在这里了，现在认真等你的答案。";
+        return;
+      }
+      renderJourney();
+    });
+
+    noBtn.addEventListener("pointerenter", evadeNoButton);
+    noBtn.addEventListener("pointerdown", blockNoButton);
+    noBtn.addEventListener("click", blockNoButton);
+    noBtn.addEventListener("focus", evadeNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      result.textContent = "我会永远爱你每一天。";
+      noBtn.style.display = "none";
+      yesBtn.textContent = "已经答应啦";
+      yesBtn.disabled = true;
+      yesBtn.style.cursor = "default";
+      afterYes.classList.add("show");
+      dateCard.textContent = `爱你的每一天：${new Date().toLocaleDateString("zh-CN")}`;
+      startSoftMusic();
+      typeLetter();
+      burstHearts(80);
+      startPetalRain();
+      gatherLovePopups();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!finalReady || finalShown || finalMask.contains(event.target)) {
+        return;
+      }
+      finalShown = true;
+      finalMask.classList.add("show");
+      burstHearts(60);
+    });
+
+    function blockNoButton(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      evadeNoButton();
+    }
+
+    function evadeNoButton() {
+      noAttempts += 1;
+      noBtn.textContent = "再认真想想";
+      result.textContent = loveLines[loveLineIndex % loveLines.length];
+      loveLineIndex += 1;
+      noBtn.classList.add("evading");
+      moveNoButton();
+    }
+
+    function moveNoButton() {
+      const margin = 16;
+      const maxX = Math.max(window.innerWidth - noBtn.offsetWidth - margin * 2, 0);
+      const maxY = Math.max(window.innerHeight - noBtn.offsetHeight - margin * 2, 0);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = `${Math.random() * maxX + margin}px`;
+      noBtn.style.top = `${Math.random() * maxY + margin}px`;
+    }
+
+    function burstHearts(count) {
+      for (let i = 0; i < count; i += 1) {
+        setTimeout(createHeart, i * 22);
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = ["♥", "❤", "💕", "💗"][Math.floor(Math.random() * 4)];
+      heart.style.left = `${Math.random() * 100}vw`;
+      heart.style.bottom = "-40px";
+      heart.style.fontSize = `${18 + Math.random() * 28}px`;
+      heart.style.animationDuration = `${3.5 + Math.random() * 2.5}s`;
+      document.body.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove());
+    }
+
+    function typeLetter() {
+      const text = "谢谢你愿意走近我。以后我想把很多很多小事都和你分享：清晨的风、傍晚的云、路边突然开得很好看的花，还有每一次见到你时，心里偷偷亮起来的那一秒。";
+      let cursor = 0;
+      letter.textContent = "";
+      const timer = setInterval(() => {
+        letter.textContent += text[cursor];
+        cursor += 1;
+        if (cursor >= text.length) {
+          clearInterval(timer);
+        }
+      }, 55);
+    }
+
+    function startSoftMusic() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) {
+        return;
+      }
+
+      const context = new AudioContext();
+      const master = context.createGain();
+      master.gain.value = 0.035;
+      master.connect(context.destination);
+
+      const notes = [523.25, 659.25, 783.99, 987.77, 880, 783.99, 659.25, 587.33];
+      notes.forEach((frequency, index) => {
+        playSoftNote(context, master, frequency, context.currentTime + index * 0.42, 1.1);
+      });
+
+      setInterval(() => {
+        notes.forEach((frequency, index) => {
+          playSoftNote(context, master, frequency, context.currentTime + index * 0.42, 1.1);
+        });
+      }, notes.length * 420);
+    }
+
+    function playSoftNote(context, destination, frequency, start, duration) {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(0.8, start + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+
+      oscillator.connect(gain);
+      gain.connect(destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration + 0.05);
+    }
+
+    function gatherLovePopups() {
+      const words = [
+        "喜欢你", "想见你", "陪着你", "偏爱你", "保护你", "听你说",
+        "抱抱你", "想着你", "等你来", "只给你", "小幸运", "慢慢爱",
+        "每一天", "不缺席", "很认真", "向你靠近", "满心欢喜", "都是你",
+        "今天很好", "以后也是", "温柔给你", "星星给你", "花也给你", "心给你"
+      ];
+      const total = 56;
+
+      for (let i = 0; i < total; i += 1) {
+        const point = heartPoint(i, total);
+        const pop = document.createElement("div");
+        pop.className = "love-pop";
+        pop.textContent = words[i % words.length];
+        pop.style.setProperty("--start-x", `${Math.random() * 120 - 60}vw`);
+        pop.style.setProperty("--start-y", `${Math.random() * 110 - 55}vh`);
+        pop.style.setProperty("--mid-x", `${Math.random() * 80 - 40}vw`);
+        pop.style.setProperty("--mid-y", `${Math.random() * 70 - 35}vh`);
+        pop.style.setProperty("--heart-x", `${point.x}px`);
+        pop.style.setProperty("--heart-y", `${point.y}px`);
+        pop.style.setProperty("--delay", `${i * 0.055}s`);
+        document.body.appendChild(pop);
+      }
+
+      setTimeout(() => {
+        finalReady = true;
+        result.textContent = "心意已经汇聚好了，点一下任意地方，还有最后一句话。";
+      }, 7800);
+    }
+
+    function heartPoint(index, total) {
+      const t = (Math.PI * 2 * index) / total;
+      const scale = Math.min(window.innerWidth, window.innerHeight) / 34;
+      const x = 16 * Math.pow(Math.sin(t), 3) * scale;
+      const y = -(
+        13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t)
+      ) * scale;
+      return { x, y };
+    }
+
+    function initStars() {
+      const sky = document.querySelector(".sky");
+      for (let i = 0; i < 34; i += 1) {
+        const star = document.createElement("span");
+        star.className = "star";
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 72}%`;
+        star.style.animationDelay = `${Math.random() * 3}s`;
+        star.style.transform = `scale(${0.7 + Math.random() * 1.2})`;
+        sky.appendChild(star);
+      }
+    }
+
+    function startPetalRain() {
+      for (let i = 0; i < 48; i += 1) {
+        setTimeout(createPetal, i * 120);
+      }
+    }
+
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.textContent = ["🌸", "♡", "❀", "💮"][Math.floor(Math.random() * 4)];
+      petal.style.left = `${Math.random() * 100}vw`;
+      petal.style.top = "-40px";
+      petal.style.fontSize = `${16 + Math.random() * 18}px`;
+      petal.style.setProperty("--drift", `${Math.random() * 160 - 80}px`);
+      petal.style.animationDuration = `${6 + Math.random() * 5}s`;
+      document.body.appendChild(petal);
+      petal.addEventListener("animationend", () => petal.remove());
+    }
+
+    initStars();
+    renderModal();
+    setInterval(createHeart, 900);
+  </script>
+</body>
+</html>
