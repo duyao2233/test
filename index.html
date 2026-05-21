@@ -32,10 +32,42 @@
         linear-gradient(135deg, var(--bg-start), var(--bg-end));
     }
 
+    .love-background {
+      position: fixed;
+      inset: -10vh -8vw;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(150px, 1fr));
+      gap: clamp(18px, 4vw, 44px);
+      overflow: hidden;
+      pointer-events: none;
+      transform: rotate(-16deg);
+    }
+
+    .love-background span {
+      color: rgba(217, 54, 102, 0.18);
+      font-size: clamp(28px, 5vw, 64px);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      text-shadow: 0 8px 24px rgba(255, 255, 255, 0.42);
+      white-space: nowrap;
+      animation: background-love-drift 8s ease-in-out infinite;
+    }
+
+    .love-background span:nth-child(2n) {
+      color: rgba(255, 79, 129, 0.14);
+      animation-delay: -2s;
+    }
+
+    .love-background span:nth-child(3n) {
+      animation-delay: -4s;
+    }
+
     .sky {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: 1;
       overflow: hidden;
       pointer-events: none;
     }
@@ -556,6 +588,17 @@
       }
     }
 
+    @keyframes background-love-drift {
+      0%, 100% {
+        opacity: 0.46;
+        transform: translate3d(-10px, 0, 0);
+      }
+      50% {
+        opacity: 0.78;
+        transform: translate3d(18px, -12px, 0);
+      }
+    }
+
     @keyframes float-no {
       0%, 100% {
         transform: translateY(0) rotate(-3deg);
@@ -597,6 +640,51 @@
   </style>
 </head>
 <body>
+  <div class="love-background" aria-hidden="true">
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+    <span>慢慢喜欢你</span>
+  </div>
+
   <div class="sky" aria-hidden="true">
     <div class="moon"></div>
     <div class="shooting-star one"></div>
