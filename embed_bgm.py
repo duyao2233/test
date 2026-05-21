@@ -25,7 +25,10 @@ def main() -> None:
         r')<source src="[^"]+" type="audio/mpeg">\s*'
         r'(?:<source src="[^"]+" type="audio/mpeg">\s*)*'
     )
-    replacement = rf'\1<source src="{data_uri}" type="audio/mpeg">\n  '
+    replacement = (
+        rf'\1<source src="{data_uri}" type="audio/mpeg">\n  '
+        rf'    <source src="music/慢慢喜欢你.mp3" type="audio/mpeg">\n  '
+    )
     updated, count = re.subn(pattern, replacement, html, count=1)
     if count != 1:
         raise RuntimeError("Could not locate <audio> block in index.html")
