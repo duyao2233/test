@@ -1,6 +1,6 @@
 # 告白网页
 
-浪漫告白单页，内置 **莫文蔚《慢慢喜欢你》** 原版伴奏（MP3 内嵌在 HTML 中）。
+浪漫告白单页，播放 **莫文蔚《慢慢喜欢你》** 原版（本地 MP3 + 网易云播放器备用）。
 
 ## 使用方式
 
@@ -19,10 +19,10 @@ pip3 install musicdl
 python3 fetch_music.py
 ```
 
-也可自行准备 `music/慢慢喜欢你.mp3`（莫文蔚原版），再执行：
+本地 MP3 无法自动播放时，页面会显示 **网易云音乐** 嵌入式播放器。
 
 ```bash
-python3 embed_bgm.py
+python3 test_page.py
 ```
 
 ## 说明

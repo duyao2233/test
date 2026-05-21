@@ -58,7 +58,7 @@ def main() -> None:
     TEMP_FLAC.unlink(missing_ok=True)
     print(f"Saved {OUTPUT_MP3} ({OUTPUT_MP3.stat().st_size} bytes)")
 
-    subprocess.run(["python3", "embed_bgm.py"], check=True, cwd=Path(__file__).resolve().parent)
+    print("MP3 ready. Page loads music/慢慢喜欢你.mp3 (no base64 embed).")
 
 
 if __name__ == "__main__":
