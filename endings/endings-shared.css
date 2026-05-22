@@ -29,17 +29,27 @@ body.ending-body {
 .site-nav-link {
   position: fixed;
   z-index: 30;
-  left: 18px;
-  bottom: 18px;
+  left: max(18px, env(safe-area-inset-left, 0px));
   padding: 10px 14px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
-  color: #d93666;
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 12px 28px rgba(96, 22, 47, 0.16);
+}
+
+.site-nav-wall {
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  color: #d93666;
+}
+
+.site-nav-vault {
+  bottom: max(58px, calc(18px + env(safe-area-inset-bottom, 0px)));
+  color: #6d28d9;
+  border-color: rgba(196, 181, 253, 0.85);
+  box-shadow: 0 12px 28px rgba(76, 52, 140, 0.16);
 }
 
 .music-btn {

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>有句话想对你说</title>
   <link rel="stylesheet" href="final-choices.css">
+  <link rel="stylesheet" href="site-scrollbar.css?v=2">
   <style>
     :root {
       --bg-start: #ffdde1;
@@ -260,17 +261,27 @@
       position: fixed;
       z-index: 8;
       left: 18px;
-      bottom: 18px;
       padding: 10px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 800;
       text-decoration: none;
-      color: #d93666;
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 12px 28px rgba(96, 22, 47, 0.16);
       pointer-events: auto;
+    }
+
+    .site-nav-wall {
+      bottom: 18px;
+      color: #d93666;
+    }
+
+    .site-nav-vault {
+      bottom: 58px;
+      color: #6d28d9;
+      border-color: rgba(196, 181, 253, 0.85);
+      box-shadow: 0 12px 28px rgba(76, 52, 140, 0.16);
     }
 
     html.journey-active .site-nav-link,
@@ -1021,6 +1032,7 @@
     </div>
   </div>
 
+  <a href="her-vault-unlock.html" class="site-nav-link site-nav-vault" title="小薛的私人空间">🌙 月光匣子</a>
   <a href="wall-unlock.html" class="site-nav-link site-nav-wall" title="去思念纪念墙">💌 思念纪念墙</a>
   <button type="button" class="music-btn" id="musicBtn" aria-pressed="true">🎵 莫文蔚 · 慢慢喜欢你</button>
 
@@ -1065,6 +1077,7 @@
     </div>
   </div>
 
+  <script src="shared-music.js"></script>
   <script>
     const messages = [
       ["等等，先别关", "这个网页有一点点重要，我想把它送给你。"],
@@ -1372,6 +1385,9 @@
       if (usingStream || (bgMusic && !bgMusic.paused)) {
         if (bgMusic) {
           bgMusic.pause();
+          if (window.LoveSiteMusic) {
+            LoveSiteMusic.saveNow(bgMusic);
+          }
         }
         hideMusicStream();
         stopWebAudioFallback();
@@ -1404,6 +1420,9 @@
 
     yesBtn.addEventListener("click", () => {
       startBackgroundMusic();
+      if (bgMusic && window.LoveSiteMusic) {
+        LoveSiteMusic.saveNow(bgMusic);
+      }
       burstHearts(40);
       window.location.href = pickEndingPage();
     });
@@ -1433,9 +1452,31 @@
       musicStream.hidden = true;
     }
 
-    function startBackgroundMusic() {
+    if (bgMusic && window.LoveSiteMusic) {
+      LoveSiteMusic.bindPersistence(bgMusic);
+    }
+
+    async function startBackgroundMusic() {
       if (!bgMusic) {
         showMusicStream();
+        return;
+      }
+
+      if (window.LoveSiteMusic) {
+        const ok = await LoveSiteMusic.playContinued(bgMusic, {
+          volume: 0.72,
+          btn: musicBtn,
+          forcePlay: true,
+        });
+        if (ok) {
+          musicStarted = true;
+          hideMusicStream();
+          stopWebAudioFallback();
+          return;
+        }
+        musicStarted = false;
+        showMusicStream();
+        startWebAudioFallback();
         return;
       }
 
@@ -1446,7 +1487,6 @@
         hideMusicStream();
         return;
       }
-
       playPromise
         .then(() => {
           musicStarted = true;
@@ -1778,8 +1818,10 @@
       .join("");
     setInterval(createHeart, 900);
   </script>
+  <script src="site-scrollbar.js?v=2" defer></script>
   <script src="site-scale.js" defer></script>
   <script src="site-links.js" defer></script>
+  <script src="romantic-finale-config.js"></script>
   <script src="final-choices.js" defer></script>
 </body>
 </html>

@@ -7,7 +7,13 @@ DATA_FILE="$DATA_DIR/wall.json"
 LOG="$DIR/site.log"
 PID_FILE="$DIR/site.pid"
 
-mkdir -p "$DATA_DIR"
+mkdir -p "$DATA_DIR" "$DATA_DIR/wall_uploads"
+SECRET_FILE="$DATA_DIR/wall_auth.secret"
+if [[ ! -f "$SECRET_FILE" ]]; then
+  openssl rand -hex 32 >"$SECRET_FILE" 2>/dev/null || python3 -c 'import secrets; print(secrets.token_hex(32))' >"$SECRET_FILE"
+  chmod 600 "$SECRET_FILE"
+fi
+export WALL_AUTH_SECRET="$(tr -d '\n' <"$SECRET_FILE")"
 if [[ -f "$DIR/data/wall.json" && ! -f "$DATA_FILE" ]]; then
   cp "$DIR/data/wall.json" "$DATA_FILE"
   echo "migrated wall data to $DATA_FILE"
@@ -34,6 +40,7 @@ nohup python3 "$DIR/serve_love_site.py" \
   >>"$LOG" 2>&1 &
 echo $! >"$PID_FILE"
 sleep 1.5
-curl -sf "http://127.0.0.1:8080/api/wall" >/dev/null
+code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8080/api/wall")
+test "$code" = "401" || { echo "wall auth check failed: $code"; exit 1; }
 echo "love site running on :8080 (pid $(cat "$PID_FILE"))"
 python3 "$DIR/scripts/print_love_keys.py" 2>/dev/null || true

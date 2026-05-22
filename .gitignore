@@ -1,5 +1,11 @@
 data/wall.json
+data/her_vault.json
+data/wall_uploads/*
+!data/wall_uploads/.gitkeep
+data/her_vault_uploads/*
+!data/her_vault_uploads/.gitkeep
 data/*.tmp
+wall_auth.secret
 node_modules/
 deploy.tar.gz
 music/*.wav

@@ -1065,6 +1065,7 @@
     </div>
   </div>
 
+  <script src="shared-music.js"></script>
   <script>
     const messages = [
       ["等等，先别关", "这个网页有一点点重要，我想把它送给你。"],
@@ -1372,6 +1373,9 @@
       if (usingStream || (bgMusic && !bgMusic.paused)) {
         if (bgMusic) {
           bgMusic.pause();
+          if (window.LoveSiteMusic) {
+            LoveSiteMusic.saveNow(bgMusic);
+          }
         }
         hideMusicStream();
         stopWebAudioFallback();
@@ -1404,6 +1408,9 @@
 
     yesBtn.addEventListener("click", () => {
       startBackgroundMusic();
+      if (bgMusic && window.LoveSiteMusic) {
+        LoveSiteMusic.saveNow(bgMusic);
+      }
       burstHearts(40);
       window.location.href = pickEndingPage();
     });
@@ -1433,9 +1440,31 @@
       musicStream.hidden = true;
     }
 
-    function startBackgroundMusic() {
+    if (bgMusic && window.LoveSiteMusic) {
+      LoveSiteMusic.bindPersistence(bgMusic);
+    }
+
+    async function startBackgroundMusic() {
       if (!bgMusic) {
         showMusicStream();
+        return;
+      }
+
+      if (window.LoveSiteMusic) {
+        const ok = await LoveSiteMusic.playContinued(bgMusic, {
+          volume: 0.72,
+          btn: musicBtn,
+          forcePlay: true,
+        });
+        if (ok) {
+          musicStarted = true;
+          hideMusicStream();
+          stopWebAudioFallback();
+          return;
+        }
+        musicStarted = false;
+        showMusicStream();
+        startWebAudioFallback();
         return;
       }
 
@@ -1446,7 +1475,6 @@
         hideMusicStream();
         return;
       }
-
       playPromise
         .then(() => {
           musicStarted = true;

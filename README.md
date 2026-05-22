@@ -21,10 +21,6 @@ python3 fetch_music.py
 
 本地 MP3 无法自动播放时，页面会显示 **网易云音乐** 嵌入式播放器。
 
-```bash
-python3 test_page.py
-```
-
 ## 说明
 
 - 音乐文件仅供个人告白页面使用，请勿用于商业传播。

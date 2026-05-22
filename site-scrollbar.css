@@ -1,0 +1,42 @@
+/* 滚动条默认隐藏；仅内容真的溢出时才允许滚动，避免全屏无滚动时右侧闪动 */
+
+.scrollbar-auto-hide.scrollbar-no-overflow {
+  overflow-y: hidden !important;
+}
+
+.scrollbar-auto-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-auto-hide::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.scrollbar-auto-hide.scrollbar-show {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 79, 129, 0.45) transparent;
+}
+
+.scrollbar-auto-hide.scrollbar-show::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-auto-hide.scrollbar-show::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: rgba(255, 79, 129, 0.38);
+}
+
+.scrollbar-auto-hide.scrollbar-show::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.vault-body .scrollbar-auto-hide.scrollbar-show {
+  scrollbar-color: rgba(139, 92, 246, 0.5) transparent;
+}
+
+body.vault-body .scrollbar-auto-hide.scrollbar-show::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.4);
+}

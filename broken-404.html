@@ -175,6 +175,30 @@
       border: 1px solid rgba(0, 0, 0, 0.06);
       box-shadow: 0 8px 18px rgba(60, 40, 50, 0.08);
     }
+
+    .warn {
+      margin: 0 0 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.75;
+      color: #8b2e3f;
+      background: linear-gradient(135deg, rgba(255, 228, 234, 0.95), rgba(255, 248, 250, 0.98));
+      border: 1px solid rgba(255, 107, 138, 0.28);
+    }
+
+    .no-stats {
+      margin: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #7a6570;
+    }
+
+    .no-stats strong {
+      color: #d93666;
+      font-size: 18px;
+    }
   </style>
 </head>
 <body>
@@ -198,10 +222,28 @@
       心碎炸弹把这一页炸成了 404。<br>
       男孩儿在眼泪里泡着呢——再回去点一次「会的」，好不好？
     </p>
+    <p class="warn">还敢点不会？邮件告警以发送到小杜邮箱～等死吧嗷～</p>
+    <p class="no-stats" id="noStats">今日「不会」点击：<strong>…</strong> 次</p>
     <div class="actions">
       <a href="/">回到告白页</a>
       <a href="/wall-unlock.html" class="ghost">去纪念墙写句哄她的话</a>
     </div>
   </main>
+  <script>
+    (function () {
+      const el = document.getElementById("noStats");
+      if (!el) return;
+      fetch("/api/wall/no-stats", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          const n = data && typeof data.todayCount === "number" ? data.todayCount : 0;
+          const day = (data && data.date) || "今天";
+          el.innerHTML = `${day} 点过「不会」：<strong>${n}</strong> 次（每次点击都会记一笔）`;
+        })
+        .catch(() => {
+          el.textContent = "今日「不会」点击：统计加载失败";
+        });
+    })();
+  </script>
 </body>
 </html>

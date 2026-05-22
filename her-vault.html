@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>月光匣子 · 小薛的私人空间</title>
+  <link rel="stylesheet" href="site-common.css?v=7">
+  <link rel="stylesheet" href="site-ui.css?v=2">
+  <link rel="stylesheet" href="site-scrollbar.css?v=2">
+  <link rel="stylesheet" href="her-vault.css">
+  <link rel="stylesheet" href="love-toast.css?v=1">
+</head>
+<body class="vault-body">
+  <div class="vault-sky" id="vaultSky" aria-hidden="true">
+    <div class="vault-moon"></div>
+  </div>
+
+  <div class="vault-page">
+    <header class="vault-header">
+      <h1>🌙 月光匣子</h1>
+      <p class="lead">只属于小薛的安静角落。把少女的零钱心事，慢慢收进月光里。</p>
+      <p class="hint vault-whispers">
+        「未寄出的信，折进月光里。」<br>
+        「拍立得里的笑，舍不得删。」<br>
+        「日记本最后一页，只写给自己看。」<br>
+        「晚风路过窗台时，悄悄记下的一句喜欢。」<br>
+        <span class="vault-whispers-note">刷新后匣子会轻轻合上，记得再用私人密码打开。</span>
+      </p>
+    </header>
+
+    <section class="vault-toolbar-top" aria-label="账户">
+      <div class="vault-identity" id="vaultIdentity" aria-live="polite"></div>
+      <details class="vault-password-panel">
+        <summary>修改私人密码</summary>
+        <form id="changePasswordForm" class="vault-password-form">
+          <label>
+            当前密码
+            <input
+              type="text"
+              id="currentPassword"
+              lang="zh-CN"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            >
+          </label>
+          <label>
+            新密码（支持中文、英文及常用符号，至少 2 个字符）
+            <input
+              type="text"
+              id="newPassword"
+              lang="zh-CN"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              minlength="2"
+              required
+            >
+          </label>
+          <label>
+            确认新密码
+            <input
+              type="text"
+              id="confirmPassword"
+              lang="zh-CN"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              minlength="2"
+              required
+            >
+          </label>
+          <button type="submit" class="btn-primary">更新密码</button>
+          <p class="vault-pw-status" id="pwStatus" aria-live="polite"></p>
+        </form>
+      </details>
+    </section>
+
+    <section class="compose" aria-label="写一条新记录">
+      <h2>慢慢写下</h2>
+      <form id="composeForm">
+        <textarea
+          id="composeText"
+          placeholder="想留给自己的话、某天的想念、或一句悄悄的心事…"
+          maxlength="1200"
+        ></textarea>
+        <div class="compose-upload">
+          <label class="upload-label">
+            <input type="file" id="composeFiles" multiple accept="image/*,.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.mp4,.mp3">
+            附上一张照片或一页温柔
+          </label>
+          <p class="upload-tip">像把星子夹进书里——照片、心事，都可以轻轻收好。</p>
+          <ul class="upload-preview" id="uploadPreview" hidden></ul>
+        </div>
+        <div class="compose-actions">
+          <button type="submit" class="btn-primary">轻轻放进匣子</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="sync-status" id="syncStatus" aria-live="polite">正在连接…</p>
+
+    <div class="vault-toolbar">
+      <span class="count" id="vaultCount">共 0 条</span>
+      <button type="button" class="btn-ghost" id="lockBtn">锁上匣子并退出</button>
+    </div>
+
+    <div class="vault-list" id="vaultList" aria-live="polite"></div>
+
+    <details class="storage-tip">
+      <summary>备份与导入（点开查看）</summary>
+      <p>内容保存在服务器私人数据目录，仅登录后可见。可导出备份到本地，或用导入合并叠进匣子。</p>
+      <div class="compose-actions">
+        <button type="button" class="btn-ghost" id="exportBtn">导出备份</button>
+        <button type="button" class="btn-ghost" id="importBtn">导入合并</button>
+        <input type="file" class="import-input" id="importInput" accept="application/json,.json">
+      </div>
+    </details>
+  </div>
+
+  <script src="site-scrollbar.js?v=2" defer></script>
+  <script src="site-scale.js"></script>
+  <script src="love-toast.js?v=1" defer></script>
+  <script src="her-vault.js" defer></script>
+</body>
+</html>

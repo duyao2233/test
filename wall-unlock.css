@@ -76,18 +76,57 @@ body.unlock-body {
   text-align: left;
 }
 
-.unlock-form input {
+.passphrase-field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.unlock-form .passphrase-field input {
+  flex: 1;
   width: 100%;
-  padding: 14px 16px;
+  padding: 14px 72px 14px 16px;
   border: 1px solid rgba(255, 79, 129, 0.25);
   border-radius: 16px;
   font-size: 16px;
+  line-height: 1.5;
   outline: none;
+  font-family: inherit;
+  ime-mode: active;
 }
 
-.unlock-form input:focus {
+.unlock-form input.passphrase-masked {
+  -webkit-text-security: disc;
+  text-security: disc;
+}
+
+.unlock-form .passphrase-field input:focus {
   border-color: #ff4f81;
   box-shadow: 0 0 0 3px rgba(255, 79, 129, 0.15);
+}
+
+.passphrase-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #d93666;
+  background: rgba(255, 246, 249, 0.95);
+  cursor: pointer;
+}
+
+.passphrase-toggle:hover {
+  background: rgba(255, 228, 236, 0.98);
+}
+
+.passphrase-toggle:focus-visible {
+  outline: 2px solid rgba(255, 79, 129, 0.45);
+  outline-offset: 2px;
 }
 
 .unlock-actions {

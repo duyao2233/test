@@ -6,8 +6,9 @@
   <title>思念纪念墙</title>
   <link rel="stylesheet" href="site-common.css?v=7">
   <link rel="stylesheet" href="site-ui.css?v=2">
+  <link rel="stylesheet" href="site-scrollbar.css?v=2">
   <link rel="stylesheet" href="memory-wall.css">
-  <script src="memory-wall-guard.js"></script>
+  <link rel="stylesheet" href="love-toast.css?v=1">
 </head>
 <body class="wall-body">
   <div class="sky" id="sky" aria-hidden="true">
@@ -17,7 +18,7 @@
   <div class="wall-page">
     <nav class="wall-nav" aria-label="页面导航">
       <a href="index.html" class="wall-nav-home">← 回到告白页</a>
-      <a href="memory-wall.html" title="刷新纪念墙">思念纪念墙</a>
+      <a href="wall-unlock.html" title="刷新需重新输入密钥">思念纪念墙</a>
     </nav>
 
     <header class="wall-header">
@@ -25,19 +26,79 @@
       <p class="lead">
         你可以写，她也可以写。每一张纸条、每一句回信，都会慢慢叠成属于我们的纪念。
       </p>
-      <p class="hint">像晚风里的便签盒——不用很长，真心就好。</p>
+      <p class="hint wall-whispers">
+        「想见你的理由，比星星还多。」<br>
+        「每一句喜欢，都值得被好好收进晚风里。」<br>
+        「你在，纸条盒就满了温柔。」<br>
+        「慢慢写，真心就好，不用很长。」
+      </p>
     </header>
 
-    <section class="compose" aria-label="写一张新纸条">
+    <section class="wall-toolbar-top" aria-label="账户">
       <div class="wall-identity" id="wallIdentity" aria-live="polite"></div>
+      <details class="wall-password-panel">
+        <summary>修改心动密钥</summary>
+        <form id="changePasswordForm" class="wall-password-form">
+          <label>
+            当前密钥
+            <input
+              type="text"
+              id="wallCurrentPassphrase"
+              lang="zh-CN"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            >
+          </label>
+          <label>
+            新密钥（支持中文、英文及常用符号，至少 2 个字符）
+            <input
+              type="text"
+              id="wallNewPassphrase"
+              lang="zh-CN"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              minlength="2"
+              required
+            >
+          </label>
+          <label>
+            确认新密钥
+            <input
+              type="text"
+              id="wallConfirmPassphrase"
+              lang="zh-CN"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              minlength="2"
+              required
+            >
+          </label>
+          <button type="submit" class="btn-primary">更新密钥</button>
+          <p class="wall-pw-status" id="wallPwStatus" aria-live="polite"></p>
+        </form>
+      </details>
+    </section>
+
+    <section class="compose" aria-label="写一张新纸条">
       <h2>慢慢写下</h2>
       <form id="composeForm">
         <textarea
           id="composeText"
           placeholder="想留给彼此的话、某天的想念、或一句突然的喜欢…"
           maxlength="1200"
-          required
         ></textarea>
+        <div class="compose-upload">
+          <label class="upload-label">
+            <input type="file" id="composeFiles" multiple accept="image/*,.pdf,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.mp4,.mp3">
+            附上一张照片或一页温柔
+          </label>
+          <p class="upload-tip" id="uploadTip">把这一刻的心动，轻轻夹进纸条里就好。</p>
+          <ul class="upload-preview" id="uploadPreview" hidden></ul>
+        </div>
         <div class="compose-actions">
           <button type="submit" class="btn-primary">轻轻放进纸条盒</button>
         </div>
@@ -50,7 +111,7 @@
       <span class="count" id="wallCount">共 0 张纸条</span>
       <div class="wall-filter" role="group" aria-label="筛选">
         <button type="button" class="filter-btn active" data-filter="all">全部</button>
-        <button type="button" class="filter-btn" data-filter="me">我写的</button>
+        <button type="button" class="filter-btn" data-filter="me">小杜写的</button>
         <button type="button" class="filter-btn" data-filter="her">小薛写的</button>
       </div>
     </div>
@@ -60,7 +121,7 @@
     <details class="storage-tip">
       <summary>备份与导入（点开查看）</summary>
       <p>
-        纸条保存在服务器 <code>/root/data/wall.json</code>，你和她的手机打开同一地址即可看到相同内容。
+        纸条保存在服务器 <code>/root/data/wall.json</code>，图片和文件在 <code>/root/data/wall_uploads</code>，你和她的手机打开同一地址即可看到相同内容。
         也可 <strong>导出备份</strong> 到本地，或用 <strong>导入合并</strong> 把旧备份叠进纪念墙。
       </p>
       <div class="compose-actions">
@@ -73,7 +134,9 @@
 
   <a href="index.html" class="site-nav-link site-nav-home" title="回到告白页">← 告白页</a>
 
+  <script src="site-scrollbar.js?v=2" defer></script>
   <script src="site-scale.js" defer></script>
-  <script src="memory-wall.js"></script>
+  <script src="love-toast.js?v=1" defer></script>
+  <script src="memory-wall.js" defer></script>
 </body>
 </html>

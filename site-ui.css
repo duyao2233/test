@@ -12,26 +12,7 @@
     0 14px 36px rgba(255, 79, 129, 0.22);
 }
 
-/* 细滚动条（整体弹层） */
-.journey-mask,
-.final-mask,
-.modal-mask {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 79, 129, 0.45) transparent;
-}
-
-.journey-mask::-webkit-scrollbar,
-.final-mask::-webkit-scrollbar,
-.modal-mask::-webkit-scrollbar {
-  width: 6px;
-}
-
-.journey-mask::-webkit-scrollbar-thumb,
-.final-mask::-webkit-scrollbar-thumb,
-.modal-mask::-webkit-scrollbar-thumb {
-  border-radius: 6px;
-  background: rgba(255, 79, 129, 0.35);
-}
+/* 滚动条显隐见 site-scrollbar.css + site-scrollbar.js */
 
 /* —— 主告白卡片 —— */
 .card {

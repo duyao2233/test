@@ -1,0 +1,92 @@
+.love-toast-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(68, 25, 45, 0.32);
+  backdrop-filter: blur(8px);
+  animation: love-toast-fade 0.22s ease;
+}
+
+.love-toast-mask[hidden] {
+  display: none !important;
+}
+
+.love-toast-card {
+  width: min(400px, 92vw);
+  padding: 28px 24px 22px;
+  text-align: center;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #fff8fb 0%, #ffe8f0 55%, #ffd6e6 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 64px rgba(217, 54, 102, 0.28);
+  animation: love-toast-pop 0.32s ease;
+}
+
+body.vault-body .love-toast-card {
+  background: linear-gradient(160deg, #faf8ff 0%, #ede9fe 55%, #e9d5ff 100%);
+  box-shadow: 0 24px 64px rgba(109, 40, 217, 0.22);
+}
+
+.love-toast-card::before {
+  content: "💗";
+  display: block;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+body.vault-body .love-toast-card::before {
+  content: "🌙";
+}
+
+.love-toast-text {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #4a2430;
+}
+
+body.vault-body .love-toast-text {
+  color: #2d2448;
+}
+
+.love-toast-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff4f81, #d93666);
+}
+
+body.vault-body .love-toast-btn {
+  background: linear-gradient(135deg, #a78bfa, #6d28d9);
+}
+
+.love-toast-btn:hover {
+  filter: brightness(1.05);
+}
+
+@keyframes love-toast-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes love-toast-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

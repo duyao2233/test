@@ -12,7 +12,7 @@
       <h1>💌 思念纪念墙</h1>
       <p class="unlock-lead">
         这里只留给「我们」。<br>
-        输入你收到的那串<strong>心动解锁密钥</strong>，门就会认出是你还是小薛。
+        输入你收到的那串<strong>心动解锁密钥</strong>，门就会认出是小杜还是小薛。
       </p>
       <p class="unlock-poem">
         「密码在风里，在晚风里，在我偷偷留给你的那句情话里。」
@@ -20,14 +20,32 @@
 
       <form class="unlock-form" id="unlockForm">
         <label for="passphraseInput">心动解锁密钥</label>
-        <input
-          type="password"
-          id="passphraseInput"
-          name="passphrase"
-          autocomplete="off"
-          placeholder="把密钥轻轻敲进来"
-          required
-        />
+        <div class="passphrase-field">
+          <input
+            type="text"
+            id="passphraseInput"
+            name="passphrase"
+            class="passphrase-masked"
+            lang="zh-CN"
+            inputmode="text"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="把密钥轻轻敲进来（支持中文）"
+            required
+          />
+          <button
+            type="button"
+            class="passphrase-toggle"
+            id="togglePassphrase"
+            aria-pressed="false"
+            aria-label="显示密钥明文"
+            title="显示密钥"
+          >
+            显示
+          </button>
+        </div>
         <div class="unlock-actions">
           <button type="submit" class="btn-unlock">轻轻推开纪念墙</button>
           <a href="index.html" class="btn-ghost">← 随机换一场告白</a>

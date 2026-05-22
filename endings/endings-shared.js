@@ -70,7 +70,34 @@
     }, 55);
   }
 
+  function ensureEndingNavLinks() {
+    const wall =
+      document.querySelector('a.site-nav-link[href*="wall-unlock"]') ||
+      document.querySelector("a.site-nav-link");
+    if (!wall) {
+      return;
+    }
+    if (!wall.classList.contains("site-nav-wall")) {
+      wall.classList.add("site-nav-wall");
+    }
+    if (document.querySelector(".site-nav-vault")) {
+      return;
+    }
+    const vault = document.createElement("a");
+    vault.href = "../her-vault-unlock.html";
+    vault.className = "site-nav-link site-nav-vault";
+    vault.title = "小薛的私人空间";
+    vault.textContent = "🌙 月光匣子";
+    wall.parentNode
+      ? wall.parentNode.insertBefore(vault, wall)
+      : document.body.appendChild(vault);
+  }
+
   function boot(options) {
+    ensureEndingNavLinks();
+    if (options.finale && typeof options.finale === "object") {
+      window.__romanticFinaleOverride = options.finale;
+    }
     const hint = document.getElementById("endingHint");
     const finalMask = document.getElementById("finalMask");
     const musicBtn = document.getElementById("musicBtn");
@@ -126,16 +153,9 @@
       });
     }
 
-    if (musicBtn && bgMusic) {
-      musicBtn.addEventListener("click", () => {
-        if (bgMusic.paused) {
-          bgMusic.play().catch(() => {});
-          musicBtn.textContent = "🎵 莫文蔚 · 慢慢喜欢你";
-        } else {
-          bgMusic.pause();
-          musicBtn.textContent = "🔇 点击播放";
-        }
-      });
+    if (musicBtn && bgMusic && global.LoveSiteMusic) {
+      global.LoveSiteMusic.init({ audio: bgMusic, btn: musicBtn, volume: 0.72 });
+    } else if (musicBtn && bgMusic) {
       bgMusic.volume = 0.72;
       bgMusic.play().catch(() => {});
     }
