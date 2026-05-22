@@ -1,0 +1,281 @@
+/* Shared: cross-page nav + small-window fit（不用 body transform，避免 fixed 按钮点不到） */
+
+html.site-compact,
+html.site-compact body {
+  overflow-x: hidden;
+  overflow-y: auto !important;
+}
+
+body.site-compact {
+  min-height: 100vh;
+}
+
+body.site-compact.overflow-hidden,
+html.site-compact body.overflow-hidden {
+  overflow-y: auto !important;
+}
+
+.site-nav-link {
+  position: fixed;
+  z-index: 26;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  color: #d93666;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 28px rgba(96, 22, 47, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  pointer-events: auto;
+}
+
+.site-nav-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(255, 79, 129, 0.22);
+}
+
+.site-nav-wall {
+  left: 18px;
+  bottom: 18px;
+}
+
+.site-nav-home {
+  left: 18px;
+  bottom: 18px;
+}
+
+.site-nav-link.pulse {
+  animation: nav-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes nav-pulse {
+  0%,
+  100% {
+    box-shadow: 0 12px 28px rgba(96, 22, 47, 0.16);
+  }
+  50% {
+    box-shadow: 0 14px 34px rgba(255, 79, 129, 0.38);
+  }
+}
+
+/* Memory wall: scrollable column on short screens */
+body.wall-body.site-compact .wall-page {
+  padding-bottom: 72px;
+}
+
+/* 逃跑「再认真想想」必须压住音乐/纪念墙，且可点 */
+.no.runaway {
+  z-index: 35 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+}
+
+.buttons .yes {
+  z-index: 6;
+  pointer-events: auto !important;
+}
+
+/* Journey / modal / final: scroll on full overlay, not inner white card */
+.journey-mask {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: max(16px, env(safe-area-inset-top, 0px))
+    max(14px, env(safe-area-inset-right, 0px))
+    max(20px, env(safe-area-inset-bottom, 0px))
+    max(14px, env(safe-area-inset-left, 0px));
+}
+
+.journey-mask,
+.journey-mask.show {
+  display: block !important;
+  place-items: unset !important;
+  align-content: unset !important;
+}
+
+/* 必须高于音乐按钮(25)、纪念墙入口(26)，否则「去回答」点不到 */
+.journey-mask.show {
+  z-index: 40 !important;
+}
+
+/* 旅程进行中：主卡片「我再想想」绝不露出、不挡点击 */
+body:has(.journey-mask.show) #noBtn {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body:has(.journey-mask.show) #journeyBtn {
+  position: relative;
+  z-index: 20 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+body:has(.journey-mask.show) .journey-actions {
+  position: relative;
+  z-index: 18 !important;
+  pointer-events: auto !important;
+}
+
+body:has(.journey-mask.show) .music-btn,
+body:has(.journey-mask.show) .site-nav-link,
+body:has(.modal-mask:not([style*="none"])) .music-btn,
+body:has(.modal-mask:not([style*="none"])) .site-nav-link {
+  z-index: 8 !important;
+}
+
+body:has(.final-mask.show) .music-btn,
+body:has(.final-mask.show) .site-nav-link {
+  z-index: 8 !important;
+}
+
+.final-mask.show {
+  z-index: 40 !important;
+}
+
+.journey-floaters,
+.journey-floaters * {
+  pointer-events: none !important;
+}
+
+.journey-floaters {
+  z-index: 0 !important;
+}
+
+.journey-card {
+  position: relative;
+  z-index: 5 !important;
+  width: min(620px, 92vw);
+  max-height: none !important;
+  height: auto !important;
+  margin: 12px auto 24px;
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+}
+
+/* 禁止白卡片出现内嵌滚动条 */
+.journey-card,
+.journey-card * {
+  scrollbar-width: none;
+}
+
+.journey-card::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.journey-actions {
+  position: relative;
+  z-index: 2;
+  background: none;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.journey-actions button {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
+.modal-mask {
+  z-index: 40 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  padding: max(16px, env(safe-area-inset-top, 0px)) 14px
+    max(20px, env(safe-area-inset-bottom, 0px));
+}
+
+.modal-mask .modal {
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 12px auto 24px;
+}
+
+.final-mask {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  padding: max(16px, env(safe-area-inset-top, 0px)) 14px
+    max(20px, env(safe-area-inset-bottom, 0px));
+}
+
+.final-mask.show {
+  display: block !important;
+}
+
+.final-dialog {
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 12px auto 24px;
+}
+
+html.site-compact .journey-card {
+  padding: 28px 20px 26px !important;
+}
+
+html.site-compact .card {
+  padding: 36px 24px !important;
+}
+
+@media (max-height: 720px) {
+  .journey-card {
+    padding: 26px 20px 22px;
+  }
+
+  .journey-card h2 {
+    margin-bottom: 10px;
+    font-size: clamp(22px, 5.5vw, 34px);
+  }
+
+  .journey-card p {
+    min-height: 0;
+    margin-bottom: 14px;
+    line-height: 1.65;
+    font-size: clamp(15px, 3.2vw, 18px);
+  }
+
+  .journey-polaroids {
+    margin-bottom: 10px;
+  }
+
+  .journey-polaroid {
+    width: 58px;
+    padding: 6px 6px 10px;
+    font-size: 18px;
+  }
+
+  .journey-quote,
+  .journey-lyric {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .journey-ribbon,
+  .journey-badge {
+    margin-bottom: 10px;
+  }
+
+  .journey-tags {
+    margin-bottom: 12px;
+  }
+
+  .journey-tag {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .journey-actions button {
+    padding: 12px 22px;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,27 @@
+body.ending-03 {
+  background: #f5f0ff;
+}
+
+.ending-03 .polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  max-width: 720px;
+  margin: 28px auto;
+}
+
+.ending-03 .polaroid {
+  padding: 12px 12px 28px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(80, 50, 120, 0.12);
+  transform: rotate(var(--rot, -4deg));
+  font-size: 28px;
+}
+
+.ending-03 .polaroid p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #6d28d9;
+}

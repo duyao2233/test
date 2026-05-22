@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>已经答应啦 · 拍立得墙</title>
+  <link rel="stylesheet" href="../final-choices.css">
+  <link rel="stylesheet" href="endings-shared.css">
+  <link rel="stylesheet" href="ending-03.css">
+</head>
+<body class="ending-body ending-03">
+  <audio id="bgMusic" preload="auto" loop playsinline><source src="../music/慢慢喜欢你.mp3" type="audio/mpeg"></audio>
+  <a href="../wall-unlock.html" class="site-nav-link">💌 思念纪念墙</a>
+  <button type="button" class="music-btn" id="musicBtn">🎵 莫文蔚 · 慢慢喜欢你</button>
+  <div class="ending-hint" id="endingHint"></div>
+  <main class="ending-page">
+    <h1 style="text-align:center;color:#6d28d9">我们的小瞬间</h1>
+    <div class="polaroid-grid">
+      <div class="polaroid" style="--rot:-6deg">🌇<p>第一次日落</p></div>
+      <div class="polaroid" style="--rot:4deg">🌸<p>路边花开</p></div>
+      <div class="polaroid" style="--rot:-3deg">💌<p>写给你的信</p></div>
+      <div class="polaroid" style="--rot:5deg">☕<p>慢慢聊天</p></div>
+      <div class="polaroid" style="--rot:-5deg">🎵<p>一起听歌</p></div>
+      <div class="polaroid" style="--rot:2deg">✨<p>以后也是</p></div>
+    </div>
+    <p class="letter" id="letter" style="text-align:center;max-width:480px;margin:20px auto"></p>
+  </main>
+  <div class="final-mask" id="finalMask" aria-hidden="true">
+    <div class="final-dialog" role="dialog"><h2>爱你，小薛</h2><p class="final-signature">你会永远爱我嘛，无论我是否变成双马尾</p><div class="final-actions"><button type="button" class="final-btn final-btn-yes" id="finalYesBtn">会的</button><button type="button" class="final-btn final-btn-no" id="finalNoBtn">不会</button></div></div>
+  </div>
+  <script src="../final-choices.js"></script><script src="endings-shared.js"></script>
+  <script>Endings.boot({ title: "已经答应啦 · 拍立得墙", gather: "grid", gatherCount: 48, letterEl: document.getElementById("letter"), letterText: "每一张拍立得，都想和你一起冲洗。" });</script>
+</body>
+</html>

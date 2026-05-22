@@ -1,0 +1,42 @@
+body.ending-10 {
+  background: radial-gradient(circle at 50% 30%, #3a2048, #1a0a20);
+  color: #fff;
+}
+
+.ending-10 .mega-love {
+  text-align: center;
+  margin-top: 18vh;
+  font-size: clamp(48px, 14vw, 96px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #ff3d9a, #ffd56a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pulse-love 2s ease-in-out infinite;
+}
+
+@keyframes pulse-love {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.ending-10 .firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: fw 1.2s ease-out forwards;
+}
+
+@keyframes fw {
+  to {
+    transform: translate(var(--fx), var(--fy)) scale(0);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,29 @@
+body.ending-01 {
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+}
+
+.ending-01 .ending-card {
+  width: min(680px, 92vw);
+  margin: 40px auto 0;
+  padding: 42px 32px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 80px rgba(96, 22, 47, 0.2);
+}
+
+.ending-01 h1 {
+  margin: 0 0 10px;
+  font-size: clamp(36px, 8vw, 56px);
+  color: #d93666;
+}
+
+.ending-01 .yes-done {
+  display: inline-block;
+  margin: 16px 0;
+  padding: 14px 32px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4f81, #ff8aaa);
+  font-weight: 800;
+}

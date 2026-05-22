@@ -1,0 +1,326 @@
+/* 全站 UI 优化层 — 不改文案，统一质感与可点区域 */
+
+:root {
+  --ui-radius-lg: 28px;
+  --ui-radius-md: 18px;
+  --ui-radius-pill: 999px;
+  --ui-shadow-soft: 0 18px 50px rgba(96, 22, 47, 0.14);
+  --ui-shadow-lift: 0 22px 56px rgba(255, 79, 129, 0.2);
+  --ui-glass: rgba(255, 255, 255, 0.88);
+  --ui-border: rgba(255, 255, 255, 0.72);
+  --ui-primary-glow: 0 0 0 1px rgba(255, 79, 129, 0.12),
+    0 14px 36px rgba(255, 79, 129, 0.22);
+}
+
+/* 细滚动条（整体弹层） */
+.journey-mask,
+.final-mask,
+.modal-mask {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 79, 129, 0.45) transparent;
+}
+
+.journey-mask::-webkit-scrollbar,
+.final-mask::-webkit-scrollbar,
+.modal-mask::-webkit-scrollbar {
+  width: 6px;
+}
+
+.journey-mask::-webkit-scrollbar-thumb,
+.final-mask::-webkit-scrollbar-thumb,
+.modal-mask::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: rgba(255, 79, 129, 0.35);
+}
+
+/* —— 主告白卡片 —— */
+.card {
+  border-radius: var(--ui-radius-lg) !important;
+  background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(255, 248, 251, 0.9)
+    ) !important;
+  box-shadow: var(--ui-shadow-soft), inset 0 1px 0 var(--ui-border) !important;
+}
+
+.card h1 {
+  background: linear-gradient(135deg, #d93666 0%, #ff4f81 48%, #ff7aa8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.buttons {
+  border-radius: 22px !important;
+  background: rgba(255, 250, 252, 0.75) !important;
+}
+
+.yes,
+.journey-actions button,
+.modal #nextBtn,
+.final-btn-yes {
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #ff4f81 0%, #ff6e9a 45%, #ff8eb5 100%) !important;
+  box-shadow: var(--ui-primary-glow) !important;
+}
+
+.yes:hover,
+.journey-actions button:hover,
+.modal #nextBtn:hover {
+  filter: brightness(1.04);
+}
+
+.no {
+  border: 1px solid rgba(255, 79, 129, 0.14) !important;
+}
+
+/* —— 开场弹窗 —— */
+.modal {
+  border-radius: var(--ui-radius-lg) !important;
+  box-shadow: var(--ui-shadow-lift) !important;
+  border: 1px solid var(--ui-border);
+}
+
+.modal h2 {
+  color: var(--primary-dark);
+}
+
+.progress .dot.active {
+  box-shadow: 0 0 12px rgba(255, 79, 129, 0.45);
+}
+
+/* —— 旅程卡片 —— */
+.journey-mask {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.5), transparent 32%),
+    radial-gradient(circle at 85% 15%, rgba(255, 200, 215, 0.55), transparent 36%),
+    rgba(255, 220, 230, 0.62) !important;
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.journey-card {
+  border-radius: 32px !important;
+  padding: 36px 30px 32px !important;
+  margin: 16px auto 32px !important;
+  border: 1px solid var(--ui-border) !important;
+  box-shadow: var(--ui-shadow-lift), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 245, 249, 0.94) 55%,
+    rgba(255, 236, 243, 0.92) 100%
+  ) !important;
+}
+
+.journey-card::before {
+  opacity: 0.45 !important;
+}
+
+.journey-ribbon {
+  font-size: 13px !important;
+  letter-spacing: 0.03em;
+}
+
+.journey-badge {
+  background: linear-gradient(135deg, #ffe0ea, #fff5f8) !important;
+  border: 1px solid rgba(255, 79, 129, 0.12);
+}
+
+.journey-card h2 {
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.journey-quote {
+  border-radius: var(--ui-radius-md) !important;
+  background: linear-gradient(135deg, rgba(255, 246, 249, 0.95), rgba(255, 255, 255, 0.85)) !important;
+  border: 1px solid rgba(255, 79, 129, 0.1);
+}
+
+.journey-lyric {
+  border-radius: 14px !important;
+  color: rgba(74, 36, 48, 0.72) !important;
+}
+
+.journey-tag {
+  border: 1px solid rgba(255, 79, 129, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.journey-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 79, 129, 0.12);
+}
+
+.journey-polaroid {
+  border-radius: 12px !important;
+  transition: transform 0.25s ease;
+}
+
+.journey-polaroid:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.05) !important;
+}
+
+.journey-actions {
+  margin-top: 8px;
+  padding-top: 16px !important;
+  padding-bottom: 8px !important;
+  border-top: 1px dashed rgba(255, 79, 129, 0.15);
+}
+
+.journey-actions button {
+  min-width: 168px;
+  min-height: 48px;
+  padding: 15px 34px !important;
+  font-size: 17px !important;
+  border-radius: var(--ui-radius-pill) !important;
+}
+
+.journey-count {
+  padding: 8px 12px;
+  border-radius: var(--ui-radius-pill);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.journey-heart-step.active {
+  box-shadow: 0 0 10px rgba(255, 79, 129, 0.35);
+}
+
+/* —— 最终大框 —— */
+.final-mask {
+  background: rgba(255, 210, 222, 0.48) !important;
+  backdrop-filter: blur(12px);
+}
+
+.final-dialog {
+  border-radius: 34px !important;
+  padding: 44px 32px 36px !important;
+  border: 1px solid var(--ui-border) !important;
+  box-shadow: var(--ui-shadow-lift) !important;
+}
+
+.final-dialog h2 {
+  background: linear-gradient(135deg, #d93666, #ff5f8f, #ff8eb5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.final-signature {
+  border: 1px solid rgba(255, 79, 129, 0.12);
+  line-height: 1.6;
+}
+
+/* —— 底部浮层按钮 —— */
+.site-nav-link,
+.music-btn {
+  backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+}
+
+.music-btn {
+  max-width: min(220px, 42vw);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 答题阶段：音乐/纪念墙不要挡住逃跑按钮 */
+body:has(.no.runaway) .music-btn,
+body:has(.no.runaway) .site-nav-link {
+  z-index: 12 !important;
+}
+
+.site-nav-wall {
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  left: max(18px, env(safe-area-inset-left, 0px));
+}
+
+.music-btn {
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+}
+
+/* —— 纪念墙（memory-wall.css 补充） —— */
+.wall-header,
+.compose,
+.note {
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-shadow-soft) !important;
+}
+
+.wall-header h1 {
+  background: linear-gradient(135deg, #d93666, #ff4f81);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  box-shadow: var(--ui-primary-glow) !important;
+}
+
+.note {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.note:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ui-shadow-lift) !important;
+}
+
+.wall-nav a {
+  backdrop-filter: blur(10px);
+}
+
+.filter-btn.active {
+  box-shadow: 0 8px 20px rgba(255, 79, 129, 0.25);
+}
+
+/* —— 404 —— */
+.broken-page {
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-shadow-soft);
+}
+
+@media (max-height: 720px) {
+  .journey-card {
+    padding: 28px 20px 26px !important;
+  }
+
+  .journey-actions button {
+    min-width: 150px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .journey-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .journey-actions button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .final-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .final-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-tag:hover,
+  .journey-polaroid:hover,
+  .note:hover {
+    transform: none;
+  }
+}

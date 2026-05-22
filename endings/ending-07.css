@@ -1,0 +1,38 @@
+body.ending-07 {
+  background: #1a1020;
+  color: #ffe8f0;
+}
+
+.ending-07 .lyrics-wrap {
+  max-width: 480px;
+  margin: 24px auto;
+  height: 50vh;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+}
+
+.ending-07 .lyrics-line {
+  padding: 12px 0;
+  text-align: center;
+  font-size: 18px;
+  opacity: 0.35;
+  animation: lyric-glow 8s ease-in-out infinite;
+}
+
+.ending-07 .lyrics-line:nth-child(3n) {
+  animation-delay: 1s;
+  font-weight: 800;
+  color: #ff8ab8;
+}
+
+@keyframes lyric-glow {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}

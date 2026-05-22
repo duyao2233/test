@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>有句话想对你说</title>
+  <link rel="stylesheet" href="final-choices.css">
   <style>
     :root {
       --bg-start: #ffdde1;
@@ -183,9 +184,10 @@
 
     .no.runaway {
       position: fixed;
-      z-index: 15;
+      z-index: 35;
       margin: 0;
       animation: none;
+      pointer-events: auto;
     }
 
     .no.evading {
@@ -254,14 +256,47 @@
       background: var(--primary);
     }
 
+    .site-nav-link {
+      position: fixed;
+      z-index: 8;
+      left: 18px;
+      bottom: 18px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #d93666;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 28px rgba(96, 22, 47, 0.16);
+      pointer-events: auto;
+    }
+
+    html.journey-active .site-nav-link,
+    html.journey-active .music-btn {
+      z-index: 5 !important;
+    }
+
+    html.journey-active #noBtn {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    html.journey-active .journey-mask {
+      z-index: 50 !important;
+    }
+
     .journey-mask {
       position: fixed;
       inset: 0;
-      z-index: 9;
+      z-index: 50;
       display: none;
       place-items: center;
       padding: 24px;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background:
         radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.55), transparent 28%),
         radial-gradient(circle at 82% 18%, rgba(255, 214, 226, 0.72), transparent 32%),
@@ -276,12 +311,14 @@
     .journey-floaters {
       position: absolute;
       inset: 0;
+      z-index: 0;
       pointer-events: none;
       overflow: hidden;
     }
 
     .journey-float {
       position: absolute;
+      pointer-events: none;
       color: rgba(255, 79, 129, 0.72);
       font-size: 22px;
       animation: journey-drift 9s ease-in-out infinite;
@@ -290,7 +327,7 @@
 
     .journey-card {
       position: relative;
-      z-index: 1;
+      z-index: 5;
       width: min(620px, 92vw);
       padding: 42px 34px 36px;
       text-align: center;
@@ -476,13 +513,30 @@
       justify-content: center;
       gap: 12px;
       align-items: center;
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+      margin-top: 12px;
+      padding: 14px 0 10px;
+      pointer-events: auto;
+      background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.98) 65%,
+        rgba(255, 255, 255, 0.88) 85%,
+        transparent
+      );
     }
 
     .journey-actions button {
+      position: relative;
+      z-index: 31;
       padding: 14px 30px;
       color: white;
       background: linear-gradient(135deg, var(--primary), #ff8aaa);
       box-shadow: 0 12px 26px rgba(255, 79, 129, 0.28);
+      pointer-events: auto;
+      touch-action: manipulation;
+      cursor: pointer;
     }
 
     .journey-count {
@@ -967,6 +1021,7 @@
     </div>
   </div>
 
+  <a href="wall-unlock.html" class="site-nav-link site-nav-wall" title="去思念纪念墙">💌 思念纪念墙</a>
   <button type="button" class="music-btn" id="musicBtn" aria-pressed="true">🎵 莫文蔚 · 慢慢喜欢你</button>
 
   <div class="journey-mask" id="journeyMask">
@@ -997,11 +1052,16 @@
     </div>
   </div>
 
-  <div class="final-mask" id="finalMask">
+  <div class="final-mask" id="finalMask" aria-hidden="true">
     <div class="final-dialog" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+      <div class="final-hearts" aria-hidden="true">♥ ♡ ♥</div>
       <h2 id="finalTitle">爱你，小薛</h2>
       <p>把这句话放大一点，再认真一点，送到你面前。</p>
       <p class="final-signature">你会永远爱我嘛，无论我是否变成双马尾</p>
+      <div class="final-actions">
+        <button type="button" class="final-btn final-btn-yes" id="finalYesBtn">会的</button>
+        <button type="button" class="final-btn final-btn-no" id="finalNoBtn">不会</button>
+      </div>
     </div>
   </div>
 
@@ -1143,6 +1203,7 @@
     let musicStarted = false;
     let webAudioFallback = null;
     let questionReady = false;
+    let modalClosed = false;
     let journeyPetalTimer = null;
     let finalReady = false;
     let finalShown = false;
@@ -1154,6 +1215,37 @@
       progress.innerHTML = messages
         .map((_, currentIndex) => `<span class="dot ${currentIndex === index ? "active" : ""}"></span>`)
         .join("");
+    }
+
+    function setJourneyActive(active) {
+      document.documentElement.classList.toggle("journey-active", active);
+    }
+
+    function resetNoButtonForJourney() {
+      if (noFloatTimer) {
+        clearInterval(noFloatTimer);
+        noFloatTimer = null;
+      }
+      questionReady = false;
+      noBtn.classList.remove("runaway", "evading");
+      noBtn.textContent = "我再想想";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      noBtn.style.zIndex = "";
+      if (buttonsBox && noBtn.parentElement !== buttonsBox) {
+        buttonsBox.appendChild(noBtn);
+      }
+    }
+
+    function finishJourney() {
+      journeyMask.classList.remove("show");
+      setJourneyActive(false);
+      questionReady = true;
+      modalClosed = true;
+      document.documentElement.classList.add("question-phase");
+      result.textContent = "我把想说的话都放在这里了，现在认真等你的答案。";
+      startNoButtonFloating();
+      burstHearts(12);
     }
 
     function renderJourney() {
@@ -1181,6 +1273,10 @@
         .join("");
       burstHearts(8);
       spawnJourneyPetals(4);
+      requestAnimationFrame(() => {
+        const btn = document.getElementById("journeyBtn");
+        btn?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
     }
 
     function initJourneyDecor() {
@@ -1229,7 +1325,11 @@
       index += 1;
       if (index >= messages.length) {
         modalMask.style.display = "none";
+        modalClosed = true;
+        resetNoButtonForJourney();
+        journeyIndex = 0;
         journeyMask.classList.add("show");
+        setJourneyActive(true);
         initJourneyDecor();
         renderJourney();
         startBackgroundMusic();
@@ -1238,18 +1338,34 @@
       renderModal();
     });
 
-    journeyBtn.addEventListener("click", () => {
+    let lastJourneyTap = 0;
+
+    function onJourneyBtnClick(event) {
+      const now = Date.now();
+      if (now - lastJourneyTap < 280) {
+        return;
+      }
+      lastJourneyTap = now;
+
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
       journeyIndex += 1;
       if (journeyIndex >= journeySteps.length) {
-        journeyMask.classList.remove("show");
-        questionReady = true;
-        result.textContent = "我把想说的话都放在这里了，现在认真等你的答案。";
-        startNoButtonFloating();
-        burstHearts(12);
+        finishJourney();
         return;
       }
       renderJourney();
-    });
+    }
+
+    window.__journeyStep = onJourneyBtnClick;
+    journeyBtn.addEventListener("click", onJourneyBtnClick);
+    journeyBtn.addEventListener("touchend", (event) => {
+      event.preventDefault();
+      onJourneyBtnClick(event);
+    }, { passive: false });
 
     musicBtn.addEventListener("click", () => {
       const usingStream = musicStream && !musicStream.hidden;
@@ -1281,26 +1397,24 @@
     document.addEventListener("pointerdown", unlockBackgroundMusic, { once: true });
     document.addEventListener("keydown", unlockBackgroundMusic, { once: true });
 
+    function pickEndingPage() {
+      const n = 1 + Math.floor(Math.random() * 10);
+      return `endings/ending-${String(n).padStart(2, "0")}.html`;
+    }
+
     yesBtn.addEventListener("click", () => {
-      result.textContent = "我会永远爱你每一天。";
-      yesBtn.textContent = "已经答应啦";
-      yesBtn.disabled = true;
-      yesBtn.style.cursor = "default";
-      afterYes.classList.add("show");
-      dateCard.textContent = `爱你的每一天：${new Date().toLocaleDateString("zh-CN")}`;
       startBackgroundMusic();
-      typeLetter();
-      burstHearts(80);
-      startPetalRain();
-      gatherLovePopups();
+      burstHearts(40);
+      window.location.href = pickEndingPage();
     });
 
     document.addEventListener("click", (event) => {
-      if (!finalReady || finalShown || finalMask.contains(event.target)) {
+      if (!finalReady || finalShown || window.finalClosedByYes || finalMask.contains(event.target)) {
         return;
       }
       finalShown = true;
       finalMask.classList.add("show");
+      finalMask.setAttribute("aria-hidden", "false");
       burstHearts(60);
     });
 
@@ -1405,37 +1519,50 @@
       heart.addEventListener("animationend", () => heart.remove());
     }
 
+    function canInteractWithNo() {
+      return (
+        questionReady &&
+        modalClosed &&
+        !journeyMask.classList.contains("show")
+      );
+    }
+
     function blockNoButton(event) {
+      if (!canInteractWithNo()) {
+        return;
+      }
       event.preventDefault();
       event.stopPropagation();
       evadeNoButton(event);
     }
 
     function chaseNoButton(event) {
-      if (!questionReady || modalMask.style.display !== "none" || journeyMask.classList.contains("show")) {
-        return;
-      }
-
-      const now = Date.now();
-      if (now - lastNoEscapeAt < 70) {
+      if (!canInteractWithNo()) {
         return;
       }
 
       const rect = noBtn.getBoundingClientRect();
+      if (!rect.width || !rect.height) {
+        return;
+      }
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
       const distance = Math.hypot(event.clientX - centerX, event.clientY - centerY);
-      if (distance < 220) {
+      if (distance < 280) {
         evadeNoButton(event);
       }
     }
 
     function evadeNoButton(event) {
-      if (!questionReady) {
+      if (!canInteractWithNo()) {
         return;
       }
 
-      lastNoEscapeAt = Date.now();
+      const now = Date.now();
+      if (now - lastNoEscapeAt < 50) {
+        return;
+      }
+      lastNoEscapeAt = now;
       noBtn.textContent = "再认真想想";
       result.textContent = loveLines[loveLineIndex % loveLines.length];
       result.classList.add("romantic");
@@ -1450,10 +1577,18 @@
         return;
       }
 
-      document.body.appendChild(noBtn);
+      if (noBtn.parentElement !== document.body) {
+        document.body.appendChild(noBtn);
+      }
       noBtn.classList.add("runaway");
+      noBtn.style.zIndex = "35";
+      noBtn.style.pointerEvents = "auto";
       moveNoButton();
-      noFloatTimer = setInterval(() => moveNoButton(), 520);
+      noFloatTimer = setInterval(() => {
+        if (canInteractWithNo()) {
+          moveNoButton();
+        }
+      }, 640);
     }
 
     function moveNoButton(event) {
@@ -1643,5 +1778,8 @@
       .join("");
     setInterval(createHeart, 900);
   </script>
+  <script src="site-scale.js" defer></script>
+  <script src="site-links.js" defer></script>
+  <script src="final-choices.js" defer></script>
 </body>
 </html>

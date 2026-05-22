@@ -1,0 +1,25 @@
+body.ending-04 {
+  background: #1a1f3c;
+  color: #f0e8ff;
+}
+
+.ending-04 .letter-box {
+  max-width: 560px;
+  margin: 36px auto;
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  line-height: 1.9;
+  min-height: 140px;
+}
+
+.ending-04 h1 {
+  color: #a8c0ff;
+  text-align: center;
+}
+
+.ending-04 .ending-badge {
+  background: rgba(124, 158, 255, 0.2);
+  color: #c8d8ff;
+}

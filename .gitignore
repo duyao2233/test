@@ -1,3 +1,7 @@
+data/wall.json
+data/*.tmp
+node_modules/
+deploy.tar.gz
 music/*.wav
 music/_temp.*
 music/NeteaseMusicClient/

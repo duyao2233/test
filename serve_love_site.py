@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""
+Unified site: confession (/) + memory wall (/memory-wall.html, /api/wall).
+Does not modify serve_confession.py or serve_memory_wall.py.
+
+Usage:
+  python3 serve_love_site.py --port 8080
+  python3 serve_love_site.py --data /root/love-test/data/wall.json
+"""
+
+from __future__ import annotations
+
+import argparse
+from http import HTTPStatus
+import http.server
+from pathlib import Path
+import socketserver
+
+from serve_confession import make_handler as make_confession_handler
+from serve_confession import resolve_page
+from serve_memory_wall import make_handler as make_wall_handler
+from serve_memory_wall import resolve_file as resolve_wall_file
+from wall_store import WallStore
+
+ROOT = Path(__file__).resolve().parent
+
+
+class ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
+    allow_reuse_address = True
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Serve confession + memory wall.")
+    parser.add_argument("--host", default="0.0.0.0")
+    parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--file", default="", help="Confession HTML (default index.html)")
+    parser.add_argument("--data", default="", help="wall.json path")
+    return parser.parse_args()
+
+
+def _is_wall_route(path: str) -> bool:
+    bare = path.split("?", 1)[0]
+    if bare.startswith("/api/wall"):
+        return True
+    if bare in {
+        "/memory-wall.html",
+        "/memory-wall.css",
+        "/memory-wall.js",
+        "/site-common.css",
+        "/site-ui.css",
+        "/site-scale.js",
+        "/site-links.js",
+        "/final-choices.css",
+        "/final-choices.js",
+        "/broken-404.html",
+        "/wall-unlock.html",
+        "/wall-unlock.css",
+        "/wall-unlock.js",
+        "/api/wall/keys",
+    }:
+        return True
+    if bare.startswith("/endings/") or bare.startswith("/flows/") or bare.startswith("/stories/"):
+        return resolve_wall_file(path) is not None
+    return resolve_wall_file(path) is not None and bare not in {"", "/"}
+
+
+def make_combined_handler(
+    confession_handler: type[http.server.BaseHTTPRequestHandler],
+    wall_handler: type[http.server.BaseHTTPRequestHandler],
+) -> type[http.server.BaseHTTPRequestHandler]:
+    class CombinedHandler(wall_handler, confession_handler):
+        def do_GET(self) -> None:
+            if _is_wall_route(self.path):
+                return wall_handler.do_GET(self)
+            return confession_handler.do_GET(self)
+
+        def do_HEAD(self) -> None:
+            if _is_wall_route(self.path):
+                return wall_handler.do_HEAD(self)
+            return confession_handler.do_HEAD(self)
+
+        def do_POST(self) -> None:
+            path = urlparse_path(self.path)
+            if path.startswith("/api/wall"):
+                return wall_handler.do_POST(self)
+            self.send_error(HTTPStatus.NOT_FOUND)
+
+        def do_PUT(self) -> None:
+            if urlparse_path(self.path) == "/api/wall":
+                return wall_handler.do_PUT(self)
+            self.send_error(HTTPStatus.NOT_FOUND)
+
+        def do_OPTIONS(self) -> None:
+            if urlparse_path(self.path).startswith("/api/wall"):
+                return wall_handler.do_OPTIONS(self)
+            self.send_error(HTTPStatus.NOT_FOUND)
+
+    return CombinedHandler
+
+
+def urlparse_path(path: str) -> str:
+    from urllib.parse import urlparse
+
+    return urlparse(path).path
+
+
+def main() -> int:
+    args = parse_args()
+    page = resolve_page(args.file)
+    from wall_store import default_data_file
+
+    data_file = (
+        Path(args.data).expanduser().resolve()
+        if args.data
+        else default_data_file()
+    )
+    store = WallStore(data_file)
+
+    confession_handler = make_confession_handler(page)
+    wall_handler = make_wall_handler(store)
+    handler = make_combined_handler(confession_handler, wall_handler)
+
+    with ReusableThreadingTCPServer((args.host, args.port), handler) as httpd:
+        print(f"Confession: {page}")
+        print(f"Memory wall: {ROOT / 'memory-wall.html'}")
+        print(f"Wall data: {store.data_file}")
+        print(f"Open: http://127.0.0.1:{args.port}/")
+        print(f"Wall: http://127.0.0.1:{args.port}/memory-wall.html")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print("\nServer stopped.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

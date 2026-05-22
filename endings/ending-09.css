@@ -1,0 +1,22 @@
+body.ending-09 {
+  background: #0a1628;
+  color: #fff;
+}
+
+.ending-09 .danmaku-title {
+  text-align: center;
+  font-size: clamp(28px, 7vw, 44px);
+  color: #ff6b9d;
+  margin: 32px 0 16px;
+}
+
+.ending-09 .danmaku-preview {
+  max-width: 520px;
+  margin: 0 auto 24px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  text-align: center;
+  line-height: 2;
+  font-size: 15px;
+}

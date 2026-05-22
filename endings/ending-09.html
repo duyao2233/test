@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>已经答应啦 · 弹幕告白</title>
+  <link rel="stylesheet" href="../final-choices.css">
+  <link rel="stylesheet" href="endings-shared.css">
+  <link rel="stylesheet" href="ending-09.css">
+</head>
+<body class="ending-body ending-09">
+  <audio id="bgMusic" preload="auto" loop playsinline><source src="../music/慢慢喜欢你.mp3" type="audio/mpeg"></audio>
+  <a href="../wall-unlock.html" class="site-nav-link" style="color:#ff8ab8">💌 思念纪念墙</a>
+  <button type="button" class="music-btn" id="musicBtn">🎵 莫文蔚 · 慢慢喜欢你</button>
+  <div class="ending-hint" id="endingHint"></div>
+  <main class="ending-page">
+    <h1 class="danmaku-title">满屏都是喜欢你</h1>
+    <div class="danmaku-preview">愿意 · 开心 · 靠近你 · 慢慢来 · 认真 · 偏爱你 · 每一天 · 想见你</div>
+    <p class="letter" id="letter" style="text-align:center"></p>
+  </main>
+  <div class="final-mask" id="finalMask" aria-hidden="true">
+    <div class="final-dialog" role="dialog"><h2>爱你，小薛</h2><p class="final-signature">你会永远爱我嘛，无论我是否变成双马尾</p><div class="final-actions"><button type="button" class="final-btn final-btn-yes" id="finalYesBtn">会的</button><button type="button" class="final-btn final-btn-no" id="finalNoBtn">不会</button></div></div>
+  </div>
+  <script src="../final-choices.js"></script><script src="endings-shared.js"></script>
+  <script>Endings.boot({ title: "已经答应啦 · 弹幕告白", gather: "heart", gatherCount: 64, letterEl: document.getElementById("letter"), letterText: "如果喜欢能发弹幕，我想刷屏只写你的名字。" });</script>
+</body>
+</html>

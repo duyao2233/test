@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拆信 · 有句话想对你说</title>
+  <link rel="stylesheet" href="../final-choices.css">
+  <link rel="stylesheet" href="story-base.css">
+  <link rel="stylesheet" href="story-01.css">
+</head>
+<body class="story-body story-01">
+  <audio id="bgMusic" preload="auto" loop playsinline><source src="../music/慢慢喜欢你.mp3" type="audio/mpeg"></audio>
+  <a href="../wall-unlock.html" class="site-nav-link">💌 思念纪念墙</a>
+  <button type="button" class="music-btn" id="musicBtn">🎵 莫文蔚 · 慢慢喜欢你</button>
+
+  <main class="stage" id="stage">
+    <div class="envelope" id="envelope">
+      <button type="button" class="seal" id="sealBtn">拆开蜡封</button>
+      <div class="letter hidden" id="letter">
+        <p id="typeLine"></p>
+      </div>
+    </div>
+  </main>
+
+  <section class="question-box" id="questionBox">
+    <h1>我喜欢你</h1>
+    <p class="sub">三封信叠在一起，最后一封才是真心话。</p>
+    <p class="result-line" id="result"></p>
+    <div class="btns">
+      <button type="button" class="btn-yes" id="yesBtn">愿意和我在一起</button>
+      <button type="button" class="btn-no" id="noBtn">我再想想</button>
+    </div>
+    <p class="hint-final" id="hintFinal" hidden>心意聚成心形了，点一下屏幕，还有最后一句话</p>
+  </section>
+
+  <div class="final-mask" id="finalMask" aria-hidden="true">
+    <div class="final-dialog" role="dialog">
+      <h2>爱你，小薛</h2>
+      <p>你会永远爱我嘛，无论我是否变成双马尾</p>
+      <div class="final-actions">
+        <button type="button" class="final-btn final-btn-yes" id="finalYesBtn">会的</button>
+        <button type="button" class="final-btn final-btn-no" id="finalNoBtn">不会</button>
+      </div>
+    </div>
+  </div>
+  <script src="story-utils.js"></script>
+  <script src="story-01.js"></script>
+  <script src="../final-choices.js"></script>
+</body>
+</html>

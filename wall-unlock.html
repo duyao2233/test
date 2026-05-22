@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>心动解锁 · 思念纪念墙</title>
+  <link rel="stylesheet" href="wall-unlock.css">
+</head>
+<body class="unlock-body">
+  <main class="unlock-page">
+    <article class="unlock-card">
+      <h1>💌 思念纪念墙</h1>
+      <p class="unlock-lead">
+        这里只留给「我们」。<br>
+        输入你收到的那串<strong>心动解锁密钥</strong>，门就会认出是你还是小薛。
+      </p>
+      <p class="unlock-poem">
+        「密码在风里，在晚风里，在我偷偷留给你的那句情话里。」
+      </p>
+
+      <form class="unlock-form" id="unlockForm">
+        <label for="passphraseInput">心动解锁密钥</label>
+        <input
+          type="password"
+          id="passphraseInput"
+          name="passphrase"
+          autocomplete="off"
+          placeholder="把密钥轻轻敲进来"
+          required
+        />
+        <div class="unlock-actions">
+          <button type="submit" class="btn-unlock">轻轻推开纪念墙</button>
+          <a href="index.html" class="btn-ghost">← 随机换一场告白</a>
+        </div>
+        <p class="unlock-status" id="unlockStatus" aria-live="polite"></p>
+      </form>
+    </article>
+  </main>
+  <script src="wall-unlock.js"></script>
+</body>
+</html>

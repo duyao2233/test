@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>已经答应啦 · 电影海报</title>
+  <link rel="stylesheet" href="../final-choices.css">
+  <link rel="stylesheet" href="endings-shared.css">
+  <link rel="stylesheet" href="ending-06.css">
+</head>
+<body class="ending-body ending-06">
+  <audio id="bgMusic" preload="auto" loop playsinline><source src="../music/慢慢喜欢你.mp3" type="audio/mpeg"></audio>
+  <a href="../wall-unlock.html" class="site-nav-link" style="color:#ffd56a">💌 思念纪念墙</a>
+  <button type="button" class="music-btn" id="musicBtn">🎵 莫文蔚 · 慢慢喜欢你</button>
+  <div class="ending-hint" id="endingHint"></div>
+  <main class="ending-page">
+    <div class="poster">
+      <h1>我们的故事</h1>
+      <p class="tagline">主演：我和你 · 配乐：慢慢喜欢你</p>
+      <p class="letter" id="letter" style="margin-top:24px;text-align:left;line-height:1.9"></p>
+    </div>
+  </main>
+  <div class="final-mask" id="finalMask" aria-hidden="true">
+    <div class="final-dialog" role="dialog"><h2>爱你，小薛</h2><p class="final-signature">你会永远爱我嘛，无论我是否变成双马尾</p><div class="final-actions"><button type="button" class="final-btn final-btn-yes" id="finalYesBtn">会的</button><button type="button" class="final-btn final-btn-no" id="finalNoBtn">不会</button></div></div>
+  </div>
+  <script src="../final-choices.js"></script><script src="endings-shared.js"></script>
+  <script>Endings.boot({ title: "已经答应啦 · 电影海报", gather: "heart", letterEl: document.getElementById("letter"), letterText: "这一场没有杀青，因为我想和你演一辈子。" });</script>
+</body>
+</html>

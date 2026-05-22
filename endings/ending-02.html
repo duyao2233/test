@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>已经答应啦 · 时光清单</title>
+  <link rel="stylesheet" href="../final-choices.css">
+  <link rel="stylesheet" href="endings-shared.css">
+  <link rel="stylesheet" href="ending-02.css">
+</head>
+<body class="ending-body ending-02">
+  <audio id="bgMusic" preload="auto" loop playsinline><source src="../music/慢慢喜欢你.mp3" type="audio/mpeg"></audio>
+  <a href="../wall-unlock.html" class="site-nav-link">💌 思念纪念墙</a>
+  <button type="button" class="music-btn" id="musicBtn">🎵 莫文蔚 · 慢慢喜欢你</button>
+  <div class="ending-hint" id="endingHint"></div>
+  <main class="ending-page">
+    <h1 style="text-align:center;color:#d94e22">从今天起，慢慢喜欢你</h1>
+    <ol class="timeline">
+      <li><strong>现在</strong> 你说愿意，我的心跳终于对齐了节拍。</li>
+      <li><strong>不久</strong> 一起去吃那家惦记很久的店。</li>
+      <li><strong>以后</strong> 把日落、路灯、和普通日子都过成纪念日。</li>
+      <li><strong>永远</strong> 认真听你说每一个今天。</li>
+    </ol>
+    <p class="letter" id="letter" style="max-width:520px;margin:0 auto;padding:16px;background:#fff;border-radius:16px"></p>
+  </main>
+  <div class="final-mask" id="finalMask" aria-hidden="true">
+    <div class="final-dialog" role="dialog"><h2>爱你，小薛</h2><p>把这句话放大一点，再认真一点，送到你面前。</p><p class="final-signature">你会永远爱我嘛，无论我是否变成双马尾</p><div class="final-actions"><button type="button" class="final-btn final-btn-yes" id="finalYesBtn">会的</button><button type="button" class="final-btn final-btn-no" id="finalNoBtn">不会</button></div></div>
+  </div>
+  <script src="../final-choices.js"></script><script src="endings-shared.js"></script>
+  <script>Endings.boot({ title: "已经答应啦 · 时光清单", gather: "heart", letterEl: document.getElementById("letter"), letterText: "时间轴上的每一格，都想写上你的名字。" });</script>
+</body>
+</html>

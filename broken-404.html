@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · 心碎现场</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      color: #5c4a52;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 200, 210, 0.5), transparent 50%),
+        linear-gradient(165deg, #f5eef2, #ddd2da 55%, #cfc4cc);
+    }
+
+    .broken-page {
+      width: min(500px, 94vw);
+      text-align: center;
+      padding: 40px 30px 34px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 28px 72px rgba(60, 40, 50, 0.14);
+      animation: rise 0.65s ease;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .code {
+      font-size: clamp(72px, 18vw, 110px);
+      font-weight: 900;
+      line-height: 1;
+      color: #d4c4cc;
+      text-shadow: 0 4px 0 #fff;
+    }
+
+    .boy-scene {
+      position: relative;
+      width: 170px;
+      height: 155px;
+      margin: 4px auto 18px;
+    }
+
+    .boy {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 92px;
+      height: 115px;
+      transform: translateX(-50%);
+      animation: sob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes sob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    .boy-head {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 58px;
+      height: 58px;
+      margin-left: -29px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffe8d6, #f5d0b8);
+    }
+
+    .boy-eye {
+      position: absolute;
+      top: 26px;
+      width: 8px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4a3a42;
+    }
+    .boy-eye.left { left: 17px; }
+    .boy-eye.right { right: 17px; }
+
+    .boy-mouth {
+      position: absolute;
+      left: 50%;
+      top: 38px;
+      width: 20px;
+      height: 10px;
+      margin-left: -10px;
+      border: 3px solid #8a6a72;
+      border-top: 0;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .tear {
+      position: absolute;
+      top: 32px;
+      width: 8px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(#a8d8ff, #6eb5ff);
+      animation: tear 1.1s ease-in-out infinite;
+    }
+    .tear.left { left: 13px; }
+    .tear.right { right: 13px; animation-delay: 0.3s; }
+
+    @keyframes tear {
+      0%, 100% { transform: translateY(0); opacity: 0.95; }
+      50% { transform: translateY(20px); opacity: 0.35; }
+    }
+
+    .boy-body {
+      position: absolute;
+      left: 50%;
+      bottom: 6px;
+      width: 54px;
+      height: 50px;
+      margin-left: -27px;
+      border-radius: 20px 20px 12px 12px;
+      background: linear-gradient(180deg, #9eb8d8, #7a9fc4);
+    }
+
+    .puddle {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 110px;
+      height: 14px;
+      margin-left: -55px;
+      border-radius: 50%;
+      background: rgba(110, 181, 255, 0.4);
+      animation: puddle 2s ease-in-out infinite;
+    }
+
+    @keyframes puddle {
+      50% { transform: scaleX(1.12); opacity: 0.8; }
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 5vw, 30px);
+      color: #6b5560;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #8a7580;
+    }
+
+    .actions a {
+      display: inline-block;
+      margin: 6px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b8a, #ff9ab8);
+      box-shadow: 0 12px 28px rgba(255, 107, 138, 0.32);
+    }
+
+    .actions a.ghost {
+      color: #8a7580;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 18px rgba(60, 40, 50, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <main class="broken-page">
+    <div class="code">404</div>
+    <div class="boy-scene" aria-hidden="true">
+      <div class="boy">
+        <div class="boy-head">
+          <span class="boy-eye left"></span>
+          <span class="boy-eye right"></span>
+          <span class="boy-mouth"></span>
+          <span class="tear left"></span>
+          <span class="tear right"></span>
+        </div>
+        <span class="boy-body"></span>
+      </div>
+      <div class="puddle"></div>
+    </div>
+    <h1>她说不会……</h1>
+    <p class="lead">
+      心碎炸弹把这一页炸成了 404。<br>
+      男孩儿在眼泪里泡着呢——再回去点一次「会的」，好不好？
+    </p>
+    <div class="actions">
+      <a href="/">回到告白页</a>
+      <a href="/wall-unlock.html" class="ghost">去纪念墙写句哄她的话</a>
+    </div>
+  </main>
+</body>
+</html>

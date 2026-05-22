@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>已经答应啦 · 星空写信</title>
+  <link rel="stylesheet" href="../final-choices.css">
+  <link rel="stylesheet" href="endings-shared.css">
+  <link rel="stylesheet" href="ending-04.css">
+</head>
+<body class="ending-body ending-04">
+  <audio id="bgMusic" preload="auto" loop playsinline><source src="../music/慢慢喜欢你.mp3" type="audio/mpeg"></audio>
+  <a href="../wall-unlock.html" class="site-nav-link" style="color:#c8d8ff">💌 思念纪念墙</a>
+  <button type="button" class="music-btn" id="musicBtn">🎵 莫文蔚 · 慢慢喜欢你</button>
+  <div class="ending-hint" id="endingHint"></div>
+  <main class="ending-page">
+    <h1>写给你的夜信</h1>
+    <div class="letter-box letter" id="letter"></div>
+    <p style="text-align:center;opacity:0.8">星星不说话，但每一颗都在说：喜欢你。</p>
+  </main>
+  <div class="final-mask" id="finalMask" aria-hidden="true">
+    <div class="final-dialog" role="dialog"><h2>爱你，小薛</h2><p class="final-signature">你会永远爱我嘛，无论我是否变成双马尾</p><div class="final-actions"><button type="button" class="final-btn final-btn-yes" id="finalYesBtn">会的</button><button type="button" class="final-btn final-btn-no" id="finalNoBtn">不会</button></div></div>
+  </div>
+  <script src="../final-choices.js"></script><script src="endings-shared.js"></script>
+  <script>Endings.boot({ title: "已经答应啦 · 星空写信", gather: "heart", letterEl: document.getElementById("letter"), letterText: "夜色很深，喜欢很亮。谢谢你愿意把以后分我一半。" });</script>
+</body>
+</html>

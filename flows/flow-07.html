@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" class="flow-07">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>歌词漫游 · 有句话想对你说</title>
+  <link rel="stylesheet" href="../final-choices.css">
+  <link rel="stylesheet" href="flow-base.css">
+  <link rel="stylesheet" href="flow-07.css">
+</head>
+<body class="flow-07 flow-lyrics">
+
+  <audio id="bgMusic" preload="auto" loop playsinline>
+    <source src="../music/慢慢喜欢你.mp3" type="audio/mpeg">
+  </audio>
+  <div id="musicStream" class="music-stream" hidden aria-label="网易云音乐播放器">
+    <iframe title="莫文蔚 慢慢喜欢你" src="https://music.163.com/outchain/player?type=2&id=541687281&auto=1&height=66" width="340" height="86" frameborder="0" allow="autoplay"></iframe>
+  </div>
+  <div class="deco-lyrics-bg" aria-hidden="true">慢慢喜欢你 · 慢慢的亲密</div>
+  <main class="page">
+    <section class="card flow-card" aria-label="告白卡片">
+      <p class="flow-verse" id="flowVerse"></p>
+      <h1 id="flowH1">慢慢喜欢你</h1>
+      <p class="subtitle" id="flowSub">书里总爱写到喜出望外的傍晚，而我想把每个傍晚都过成有你的版本。</p>
+      <div class="buttons" id="buttonsBox">
+        <button type="button" class="yes" id="yesBtn">愿意和我在一起</button>
+        <button type="button" class="no" id="noBtn">我再想想</button>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
+  </main>
+  <div class="modal-mask" id="modalMask">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <button type="button" id="nextBtn">继续</button>
+    </div>
+  </div>
+  <a href="../wall-unlock.html" class="site-nav-link site-nav-wall">💌 思念纪念墙</a>
+  <button type="button" class="music-btn" id="musicBtn" aria-pressed="true">🎵 莫文蔚 · 慢慢喜欢你</button>
+  <div class="journey-mask" id="journeyMask">
+    <div class="journey-floaters" id="journeyFloaters" aria-hidden="true"></div>
+    <div class="journey-card" role="dialog">
+      <p class="journey-whisper" id="journeyBadge"></p>
+      <div class="journey-progress" id="journeyProgress" aria-hidden="true"></div>
+      <h2 id="journeyTitle"></h2>
+      <p class="journey-lyric" id="journeyLyric"></p>
+      <p id="journeyText"></p>
+      <p class="journey-quote" id="journeyQuote"></p>
+      <div class="journey-tags" id="journeyTags"></div>
+      <div class="journey-actions">
+        <button type="button" id="journeyBtn">继续听我说</button>
+        <span class="journey-count" id="journeyCount">1 / 6</span>
+      </div>
+    </div>
+  </div>
+  <div class="final-mask" id="finalMask" aria-hidden="true">
+    <div class="final-dialog" role="dialog">
+      <h2 id="finalTitle">爱你，小薛</h2>
+      <p>把这句话放大一点，再认真一点，送到你面前。</p>
+      <p class="final-signature">你会永远爱我嘛，无论我是否变成双马尾</p>
+      <div class="final-actions">
+        <button type="button" class="final-btn final-btn-yes" id="finalYesBtn">会的</button>
+        <button type="button" class="final-btn final-btn-no" id="finalNoBtn">不会</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.FLOW_PROFILE = {
+      id: "07",
+      slug: "lyrics",
+      title: "歌词漫游",
+      whispers: ["傍晚","慢慢亲密","聊自己","走在一起","慢慢给你","靠近你"],
+      deco: "lyrics"
+    };
+  </script>
+  <script src="flow-engine.js"></script>
+  <script src="../final-choices.js"></script>
+</body>
+</html>

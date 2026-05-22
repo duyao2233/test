@@ -1,0 +1,23 @@
+body.ending-02 {
+  background: #fff8f0;
+}
+
+.ending-02 .timeline {
+  max-width: 520px;
+  margin: 32px auto;
+  padding-left: 28px;
+  border-left: 3px solid #ff9a76;
+}
+
+.ending-02 .timeline li {
+  margin-bottom: 22px;
+  padding: 14px 18px;
+  list-style: none;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(140, 80, 40, 0.1);
+}
+
+.ending-02 .timeline strong {
+  color: #d94e22;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "test",
+  "version": "1.0.0",
+  "description": "浪漫告白单页，播放 **莫文蔚《慢慢喜欢你》** 原版（本地 MP3 + 网易云播放器备用）。",
+  "main": "final-choices.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

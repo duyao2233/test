@@ -1,0 +1,26 @@
+body.ending-06 {
+  background: #0d0d12;
+  color: #fff;
+}
+
+.ending-06 .poster {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 48px 32px;
+  text-align: center;
+  border: 2px solid rgba(255, 200, 120, 0.4);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(40, 20, 30, 0.95), rgba(20, 10, 20, 0.98));
+}
+
+.ending-06 h1 {
+  font-size: clamp(32px, 9vw, 52px);
+  letter-spacing: 0.2em;
+  color: #ffd56a;
+}
+
+.ending-06 .tagline {
+  margin-top: 20px;
+  font-size: 18px;
+  opacity: 0.85;
+}

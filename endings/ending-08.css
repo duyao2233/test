@@ -1,0 +1,30 @@
+body.ending-08 {
+  background: #fff5f8;
+}
+
+.ending-08 .calendar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 560px;
+  margin: 28px auto;
+}
+
+.ending-08 .month {
+  padding: 16px 10px;
+  text-align: center;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(200, 100, 130, 0.1);
+  font-size: 13px;
+  font-weight: 700;
+  color: #c45a78;
+}
+
+.ending-08 .month span {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+}

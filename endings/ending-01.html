@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>已经答应啦 · 心形汇聚</title>
+  <link rel="stylesheet" href="../final-choices.css">
+  <link rel="stylesheet" href="endings-shared.css">
+  <link rel="stylesheet" href="ending-01.css">
+</head>
+<body class="ending-body ending-01">
+  <audio id="bgMusic" preload="auto" loop playsinline>
+    <source src="../music/慢慢喜欢你.mp3" type="audio/mpeg">
+  </audio>
+  <div class="ending-sky" aria-hidden="true"></div>
+  <a href="../wall-unlock.html" class="site-nav-link">💌 思念纪念墙</a>
+  <button type="button" class="music-btn" id="musicBtn">🎵 莫文蔚 · 慢慢喜欢你</button>
+  <div class="ending-hint" id="endingHint"></div>
+
+  <main class="ending-page">
+    <article class="ending-card">
+      <h1>我喜欢你</h1>
+      <p class="yes-done">已经答应啦</p>
+      <p class="result-line">♡ 每一次靠近你，都是心动在赶路。</p>
+      <p class="letter" id="letter"></p>
+      <div class="promise-list">
+        <p><strong>第一件事</strong> 陪你吃一顿你想吃很久的饭。</p>
+        <p><strong>第二件事</strong> 认真听你说每一个今天。</p>
+        <p><strong>第三件事</strong> 把普通日子也过成值得记住的日子。</p>
+      </div>
+      <p class="date-line" id="dateCard"></p>
+    </article>
+  </main>
+
+  <div class="final-mask" id="finalMask" aria-hidden="true">
+    <div class="final-dialog" role="dialog" aria-modal="true">
+      <div class="final-hearts" aria-hidden="true">♥ ♡ ♥</div>
+      <h2 id="finalTitle">爱你，小薛</h2>
+      <p>把这句话放大一点，再认真一点，送到你面前。</p>
+      <p class="final-signature">你会永远爱我嘛，无论我是否变成双马尾</p>
+      <div class="final-actions">
+        <button type="button" class="final-btn final-btn-yes" id="finalYesBtn">会的</button>
+        <button type="button" class="final-btn final-btn-no" id="finalNoBtn">不会</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../final-choices.js"></script>
+  <script src="endings-shared.js"></script>
+  <script>
+    Endings.boot({
+      title: "已经答应啦 · 心形汇聚",
+      gather: "heart",
+      letterEl: document.getElementById("letter"),
+      letterText: "谢谢你愿意走近我。以后我想把很多很多小事都和你分享：清晨的风、傍晚的云、路边突然开得很好看的花，还有每一次见到你时，心里偷偷亮起来的那一秒。",
+      dateEl: document.getElementById("dateCard"),
+    });
+  </script>
+</body>
+</html>

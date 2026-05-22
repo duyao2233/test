@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>思念纪念墙</title>
+  <link rel="stylesheet" href="site-common.css?v=7">
+  <link rel="stylesheet" href="site-ui.css?v=2">
+  <link rel="stylesheet" href="memory-wall.css">
+  <script src="memory-wall-guard.js"></script>
+</head>
+<body class="wall-body">
+  <div class="sky" id="sky" aria-hidden="true">
+    <div class="moon"></div>
+  </div>
+
+  <div class="wall-page">
+    <nav class="wall-nav" aria-label="页面导航">
+      <a href="index.html" class="wall-nav-home">← 回到告白页</a>
+      <a href="memory-wall.html" title="刷新纪念墙">思念纪念墙</a>
+    </nav>
+
+    <header class="wall-header">
+      <h1>思念纪念墙</h1>
+      <p class="lead">
+        你可以写，她也可以写。每一张纸条、每一句回信，都会慢慢叠成属于我们的纪念。
+      </p>
+      <p class="hint">像晚风里的便签盒——不用很长，真心就好。</p>
+    </header>
+
+    <section class="compose" aria-label="写一张新纸条">
+      <div class="wall-identity" id="wallIdentity" aria-live="polite"></div>
+      <h2>慢慢写下</h2>
+      <form id="composeForm">
+        <textarea
+          id="composeText"
+          placeholder="想留给彼此的话、某天的想念、或一句突然的喜欢…"
+          maxlength="1200"
+          required
+        ></textarea>
+        <div class="compose-actions">
+          <button type="submit" class="btn-primary">轻轻放进纸条盒</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="sync-status" id="syncStatus" aria-live="polite">正在连接服务器…</p>
+
+    <div class="wall-toolbar">
+      <span class="count" id="wallCount">共 0 张纸条</span>
+      <div class="wall-filter" role="group" aria-label="筛选">
+        <button type="button" class="filter-btn active" data-filter="all">全部</button>
+        <button type="button" class="filter-btn" data-filter="me">我写的</button>
+        <button type="button" class="filter-btn" data-filter="her">小薛写的</button>
+      </div>
+    </div>
+
+    <div class="wall-list" id="wallList" aria-live="polite"></div>
+
+    <details class="storage-tip">
+      <summary>备份与导入（点开查看）</summary>
+      <p>
+        纸条保存在服务器 <code>/root/data/wall.json</code>，你和她的手机打开同一地址即可看到相同内容。
+        也可 <strong>导出备份</strong> 到本地，或用 <strong>导入合并</strong> 把旧备份叠进纪念墙。
+      </p>
+      <div class="compose-actions">
+        <button type="button" class="btn-ghost" id="exportBtn">导出备份</button>
+        <button type="button" class="btn-ghost" id="importBtn">导入合并</button>
+        <input type="file" class="import-input" id="importInput" accept="application/json,.json">
+      </div>
+    </details>
+  </div>
+
+  <a href="index.html" class="site-nav-link site-nav-home" title="回到告白页">← 告白页</a>
+
+  <script src="site-scale.js" defer></script>
+  <script src="memory-wall.js"></script>
+</body>
+</html>
