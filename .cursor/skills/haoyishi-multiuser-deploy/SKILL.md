@@ -99,11 +99,13 @@ UI 提示「初始密码为123456」。`001`/`003` 需各自密文。
 
 ## 产物路径
 
+- 宿主机续做：`artifacts/haoyishi-deploy/WINDOWS-HANDOFF.md`
 - 踩坑：`artifacts/haoyishi-deploy/PITFALLS.md`
 - 状态：`artifacts/haoyishi-deploy/STATUS.md`
-- 脚本包：`artifacts/haoyishi-deploy/bundle/`
+- 脚本包：`artifacts/haoyishi-deploy/bundle/`（含 `hunt-128.ps1`、`capture-password-ciphers.ps1`）
 - 角色配置：`artifacts/haoyishi-deploy/Configure-Role.ps1`
 
 ## 环境限制
 
-Linux cloud agent **无法** ping `192.168.198.131/132`。VM 操作必须在 Windows 宿主机 / 可达 NAT 的 agent 上执行。本仓库保存可复现的 kit 与经验。
+Linux cloud agent **无法** ping `192.168.198.131/132`，且常无 self-hosted worker。  
+VM 操作必须在 Windows 宿主机 / `cursor worker start` 可达 NAT 的机器上执行。按 `WINDOWS-HANDOFF.md` 续做。

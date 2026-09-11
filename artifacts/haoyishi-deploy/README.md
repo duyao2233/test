@@ -30,10 +30,11 @@ PsExec -i 1 -d powershell -NoProfile -ExecutionPolicy Bypass -File C:\HaoYiShi\o
 
 | 文件 | 内容 |
 |------|------|
+| [WINDOWS-HANDOFF.md](./WINDOWS-HANDOFF.md) | **宿主机续做步骤（优先读）** |
 | [PITFALLS.md](./PITFALLS.md) | 踩坑与硬规则 |
 | [STATUS.md](./STATUS.md) | 已证明 / 未完成 |
 | [Configure-Role.ps1](./Configure-Role.ps1) | master/client + portproxy + `.128` 权宜 |
-| [bundle/](./bundle/) | title-fix / cb / patches / dump |
+| [bundle/](./bundle/) | title-fix / cb / patches / dump / hunt-128 |
 
 ## 已知可用账号
 

@@ -25,11 +25,12 @@
 
 ## 本仓库本轮交付
 
-- `PITFALLS.md` / `STATUS.md` / `README.md`
+- `PITFALLS.md` / `STATUS.md` / `README.md` / `WINDOWS-HANDOFF.md`
 - `Configure-Role.ps1`
 - `.cursor/skills/haoyishi-multiuser-deploy/SKILL.md`
-- `bundle/`：title-fix、limit-keeper、cb、dump、apply-patches、install-offline-auth、ensure-org、portproxy helpers
+- `bundle/`：title-fix、limit-keeper、cb、dump、apply-patches、install-offline-auth、ensure-org、hunt-128、capture-password-ciphers
 
 ## 阻塞
 
-当前 cloud VM **无法**访问 `192.168.198.x`。续做 UI/SQL 自测请在 Windows 宿主机环境打开本分支。
+当前 cloud VM **无法**访问 `192.168.198.x`，且无 connected self-hosted worker。  
+续做请按 [WINDOWS-HANDOFF.md](./WINDOWS-HANDOFF.md) 在 Windows 宿主机执行，或启动 `cursor worker start` 指向可达 NAT 的机器。

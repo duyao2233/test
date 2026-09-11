@@ -27,6 +27,8 @@ $files = @(
   'apply-patches.ps1',
   'restore-002-password.ps1',
   'selftest-dual.ps1',
+  'hunt-128.ps1',
+  'capture-password-ciphers.ps1',
   'fix-doctor-triggers.sql',
   'start-keepers.cmd'
 )
